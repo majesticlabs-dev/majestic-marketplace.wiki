@@ -5,6 +5,18 @@
 - [Claude Code](https://claude.ai/code) installed
 - Terminal access to `claude` command
 
+## Step 0: Recommended Settings
+
+Add to `~/.claude/settings.json`:
+
+```json
+{
+  "includeCoAuthoredBy": false
+}
+```
+
+This removes "Co-authored-by: Claude" from commit messages.
+
 ## Step 1: Add the Marketplace
 
 ```bash
