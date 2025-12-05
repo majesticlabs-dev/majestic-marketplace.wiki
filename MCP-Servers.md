@@ -1,6 +1,26 @@
 # MCP Servers
 
-Optional MCP (Model Context Protocol) servers that enhance plugin functionality.
+Optional MCP (Model Context Protocol) servers and integrations that enhance plugin functionality.
+
+## osgrep
+
+**Used by:** All codebase exploration and search tasks
+
+Semantic code search with natural language queries - find code by intent, not just keywords. Saves ~20% tokens and provides 30% speedup.
+
+**Installation:**
+```bash
+npm install -g osgrep
+osgrep setup              # Downloads embedding models (~150MB)
+osgrep install-claude-code # Integrates with Claude Code
+```
+
+The plugin automatically starts/stops the background server via hooks. Index your repo for best results:
+```bash
+osgrep index
+```
+
+**Repository:** [Ryandonofrio3/osgrep](https://github.com/Ryandonofrio3/osgrep)
 
 ## Sequential Thinking
 
