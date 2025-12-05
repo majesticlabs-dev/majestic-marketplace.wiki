@@ -1,149 +1,74 @@
-##  GGeettttiinngg  SSttaarrtteedd 
-w
-i#t#h  PMraejreesqtuiics iMtaersk
-e
-t-p l[aCclea
-u
-dTeh iCso dgeu]i(dhet twpisl:l/ /hcellapu dyeo.ua ii/ncsotdael)l  iannsdt aclolnefdi
-g-u rTee rtmhien aMla jaecscteiscs  Mtaor k`ectlpaluadcee`  pcloumgmiannsd 
-f
-o#r#  CSltaeupd e1 :C oAdded. 
-t
-h#e#  MParrekreetqpuliasciet
-e
-s`
-`
-`-b a[sChl
-aculdaeu dCeo d/ep]l(uhgtitnp sm:a/r/kceltapuldaec.ea ia/dcdo dhet)t pisn:s/t/agliltehdu ba.ncdo mc/omnafjiegsutriecdl
-a-b sA- dteevr/mmianjaels twiict-hm aarckceetspsl atcoe 
-t`h`e` 
-`
-c#l#a uSdtee`p  c2o:m mIannsdt
-a
-l#l#  PSltuegpi n1s:
- 
-A`d`d` btahseh 
-M#a rCkoertep leancgei
-n
-eFeirrisntg,  (aadndy  ttheec hM asjteasctki)c
- cMlaarukdeet p/lpalcueg itno  iynosutra lCll amuadjee sCtoidce- einngsitnaelelra
-t
-i#o nR:u
-b
-y` `o`nb aRsahi
-lcsl
-aculdaeu d/ep l/upgliung imna riknesttpallalc em aajdeds thitct-prsa:i/l/sg
-i
-t#h uPby.tchoomn/
-mcaljaeusdtei c/lpalbusg-idne vi/nmsatjaelslt imca-jmeasrtkiect-pplyatcheo
-n`
-`
-`#
- 
-R#e#a cStt/eTpy p2e:S cIrnisptta
-lcll aPuldueg i/npsl
-u
-gIinns tianlslt atlhle  mpaljuegsitnisc -yroeua cnte
-e
-d#  bMaasrekde toinn gy o&u rS EwOo
-rckl:a
-u
-d#e# #/ pFlourg iAnl li nDsetvaelllo pmearjse
-s
-t`i`c`-bmaasrhk
-e#t iCnogr
-e
- #e nSgailneese
-rcilnagu dweo r/kpflluogwisn  (iwnosrtkasl lw imtahj easntyi ct-escahl esst
-a
-c#k )B
-ucslianuedses  /Oppleurgaitni oinnss
-tcallalu dmea j/epsltuigci-ne nignisnteaelrl
- `m`a`j
-e
-s#t#i#c -Fcoorm pRaunbyy
- 
-o#n  CRlaaiuldse  DCeovdeel oCpuesrtso
-m
-i`z`a`tbiaosnh
+# Getting Started
 
-ccllaauuddee  //pplluuggiinn  iinnssttaallll  mmaajjeessttiicc--troaoillss
+This guide will help you install and configure the Majestic Marketplace plugins for Claude Code.
 
-``````
+## Prerequisites
 
+- [Claude Code](https://claude.ai/code) installed and configured
+- A terminal with access to the `claude` command
 
+## Step 1: Add the Marketplace
 
-#### #S tFeopr  3P:y tIhnoint iDaelviezleo pYeorusr
- 
-P`r`o`jbeacsth
+```bash
+claude /plugin marketplace add https://github.com/majesticlabs-dev/majestic-marketplace
+```
 
+## Step 2: Install Plugins
 
-c`l`a`ubdaes h/
-p/lmuagjiens tiincs:tianlilt -maagjeensttsi-cm-dp
-y`t`h`o
-n
+Install the plugins you need based on your work:
 
-C`r`e`a
-t
-e#s# #A GFEoNrT SR.emadc,t /.TaygpeenStcsr.iypmtl ,D eavnedl oCpLeArUsD
-E
-.`m`d` bfaosrh 
-ycoluaru dper o/jpelcutg.i
-n
- #i#n sSttaelpl  4m:a jSetsatritc -Wroerakcitn
-g`
-`
-``
-`
-`#b#a#s hF
-o#r  PMlaarnk eat efresa t&u rCeo
-n/tmeanjte sCtrieca:tpolrasn
- 
-"`A`d`db ausshe
-rc laauutdhee n/tpilcuagtiino ni"n
-s
-t#a lBlu imladj easuttiocn-ommaorukseltyi
-n/gm
-a`j`e`s
-t
-i#c#:#b uFiolrd -Staalseks  dToecasm/sp
-l
-a`n`s`/bfaesaht
-ucrlea.umdde
- 
-/#p lRuegviine wi ncsotdael
-l/ mmaajjeessttiicc:-csoadlee-sr
-e`v`i`e
-w
+### For All Developers
+```bash
+# Core engineering workflows (works with any tech stack)
+claude /plugin install majestic-engineer
+```
 
-#`#`#` 
-F
-o#r#  FCooumnpdoenresn t&s 
-E
-x|e cTuytpiev e|s 
-D
-e`s`c`rbiapsthi
-ocnl a|u dUes a/gpel u|g
-i|n- -i-n-s-t-a|l-l- -m-a-j-e-s-t-i-c---c-o|m-p-a-n-y-
--`-`|`
+### For Ruby on Rails Developers
+```bash
+claude /plugin install majestic-rails
+```
 
-|
- #A#g#e nFtosr  |C lAaIu daes sCiosdtea nPtosw e|r  `Uasgeernst
- 
-<`n`a`mbea>s h"
-pcrloamupdte" `/ p|l
-u|g iCno mimnasntdasl l|  mWaojreksftliocw-st o|o l`s/
-<`c`o`m
-m
-a#n#d >S`t e|p
- |3 :S kIinliltsi a|l iDzoem aYionu rk nPorwoljeedcgte
- 
-|A f`tsekri liln s<tnaalmlei>n`g  |`
-m
-a#j#e sNteixct- eSntgeipnse
-e
-r-` ,[ [rHuonm et]h]i s-  cMoamimna npda gien
- -y o[u[rm apjreosjteicct-:e.yml** - Configuration for workflows
+### For Python Developers
+```bash
+claude /plugin install majestic-python
+```
+
+### For React/TypeScript Developers
+```bash
+claude /plugin install majestic-react
+```
+
+### For Marketers & Content Creators
+```bash
+claude /plugin install majestic-marketing
+```
+
+### For Sales Teams
+```bash
+claude /plugin install majestic-sales
+```
+
+### For Founders & Executives
+```bash
+claude /plugin install majestic-company
+```
+
+### For Claude Code Power Users
+```bash
+claude /plugin install majestic-tools
+```
+
+## Step 3: Initialize Your Project
+
+After installing `majestic-engineer`, run this command in your project:
+
+```bash
+/majestic:init-agents-md
+```
+
+This creates:
+- **AGENTS.md** - Hierarchical guidance for Claude Code
+- **.agents.yml** - Configuration for workflows
 - **CLAUDE.md** - Symlink to AGENTS.md
 
 The command auto-detects your tech stack (Rails, Python, Node, etc.) and configures workflows accordingly.
@@ -151,19 +76,16 @@ The command auto-detects your tech stack (Rails, Python, Node, etc.) and configu
 ## Step 4: Start Working
 
 ### Plan a Feature
-
 ```bash
 /majestic:plan "Add user authentication with OAuth"
 ```
 
 ### Build from a Plan
-
 ```bash
 /majestic:build-task docs/plans/add-user-authentication.md
 ```
 
 ### Review Code
-
 ```bash
 # For any project
 /majestic:code-review
@@ -210,12 +132,3 @@ The command auto-detects your tech stack (Rails, Python, Node, etc.) and configu
 - [[majestic-engineer]] - Engineering workflows
 - [[majestic-rails]] - Rails development
 - [[majestic-marketing]] - Marketing tools
-n
-g`i`n`ebears]h]
- /-m aEjnegsitniece:riinnigt -waogreknftlso-wmsd
-
--` `[`[
-m
-aTjheisst iccr-eraatielss:]
-]-  -* *RAaGiElNsT Sd.emvde*l*o p-m eHniterarchical guidance for Claude Code
-- **.agents

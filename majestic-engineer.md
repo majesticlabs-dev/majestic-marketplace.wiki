@@ -1,0 +1,164 @@
+# majestic-engineer
+
+Language-agnostic engineering workflows. Includes 20 specialized agents, 20 commands, and 12 skills.
+
+## Installation
+
+```bash
+claude /plugin install majestic-engineer
+```
+
+## Quick Start
+
+After installing, initialize your project:
+
+```bash
+/majestic:init-agents-md
+```
+
+## Recommended Workflows
+
+### PRD-First (New Products/Features)
+
+| When | Use | Purpose |
+|------|-----|---------|
+| **Clear idea** | `/majestic:prd` | Generate PRD → architect designs → plan-review validates |
+| **Fuzzy idea** | `/majestic:guided-prd` | Discover through conversation → then runs `/prd` |
+
+### Plan-First (Features/Bugs/Improvements)
+
+| Command | Purpose |
+|---------|---------|
+| `/majestic:plan` | Create plan → plan-review validates |
+| `/majestic:build-task` | Build → test → review → ship (autonomous) |
+
+### Build Task Usage
+
+```bash
+/majestic:build-task #42          # GitHub Issue
+/majestic:build-task PROJ-123     # Beads task
+/majestic:build-task LIN-456      # Linear issue
+```
+
+## Quick Reference
+
+| I want to... | Use this |
+|--------------|----------|
+| Plan a feature or bug fix | `/majestic:plan` |
+| Analyze a spec for gaps | `agent spec-reviewer` |
+| Define what to build (requirements) | `/majestic:prd` |
+| Design how to build it (architecture) | `agent architect` |
+| Plan a refactoring effort | `agent refactor-plan` |
+| Review a plan before implementing | `agent plan-review` |
+
+## Agents
+
+### design
+| Agent | Description |
+|-------|-------------|
+| `ui-ux-designer` | Iterative UI/UX refinement through screenshots |
+
+### plan
+| Agent | Description |
+|-------|-------------|
+| `architect` | Design non-trivial features, system architecture |
+| `plan-review` | Thorough review of development plans |
+| `refactor-plan` | Analyze code and create refactoring plans |
+| `spec-reviewer` | Analyze specs for gaps and missing requirements |
+
+### qa
+| Agent | Description |
+|-------|-------------|
+| `security-review` | OWASP Top 10 scanning, secrets detection |
+| `slop-remover` | Remove AI-generated code slop |
+| `test-create` | Automated test creation (RSpec, Minitest, Jest) |
+| `test-reviewer` | Review test quality and coverage |
+| `visual-validator` | Verify UI changes through visual analysis |
+
+### research
+| Agent | Description |
+|-------|-------------|
+| `best-practices-researcher` | Research best practices with citations |
+| `docs-architect` | Create technical documentation |
+| `docs-researcher` | Fetch and summarize library documentation |
+| `git-researcher` | Analyze git history and contributor expertise |
+| `repo-analyst` | Repository onboarding and analysis |
+| `web-research` | Internet research for debugging |
+
+### workflow
+| Agent | Description |
+|-------|-------------|
+| `always-works-verifier` | Verify implementations work |
+| `github-resolver` | Resolve CI failures and PR comments |
+| `quality-gate` | Orchestrate parallel code review |
+| `ship` | Complete shipping workflow |
+| `task-fetcher` | Fetch tasks from any backend |
+| `task-status-updater` | Update task status |
+| `workspace-setup` | Create branch or worktree |
+
+## Commands
+
+### git
+| Command | Description |
+|---------|-------------|
+| `git:changelog` | Create changelogs from recent merges |
+| `git:code-story` | Generate narrative of repo history |
+| `git:commit` | Create commit with proper formatting |
+| `git:create-pr` | Create a pull request |
+| `git:pr-review` | Address PR review comments |
+
+### session
+| Command | Description |
+|---------|-------------|
+| `session:handoff` | Create handoff plan for new session |
+| `session:pickup` | Resume from previous handoff |
+
+### tasks
+| Command | Description |
+|---------|-------------|
+| `tasks:backlog` | Manage backlog across systems |
+
+### workflows
+| Command | Description |
+|---------|-------------|
+| `workflows:build-task` | Autonomous task implementation |
+| `workflows:debug` | Debug errors and failures |
+| `workflows:guided-prd` | Discover product idea through questions |
+| `workflows:init-agents-md` | Initialize AGENTS.md |
+| `workflows:plan` | Transform descriptions into plans |
+| `workflows:prd` | Create Product Requirements Document |
+| `workflows:question` | Answer questions without coding |
+| `workflows:ship-it` | Complete checkout workflow |
+
+## Skills
+
+| Skill | Description |
+|-------|-------------|
+| `ast-grep-searching` | Structural code search and AST matching |
+| `backlog-manager` | Manage project backlogs |
+| `check-ci` | Monitor PR CI checks |
+| `create-adr` | Create Architecture Decision Records |
+| `fix-reporter` | Capture solved problems as documentation |
+| `frontend-design` | Create production-grade frontend interfaces |
+| `git-worktree` | Manage git worktrees |
+| `hierarchical-agents` | Generate AGENTS.md structure |
+| `mermaid-builder` | Create Mermaid diagrams |
+| `pr-screenshot-docs` | Document UI changes with screenshots |
+| `ripgrep-search` | Fast code searching with ripgrep |
+| `tdd-workflow` | Test-driven development cycle |
+
+## Usage Examples
+
+```bash
+# Create a PRD for a new feature
+/majestic-engineer:workflows:prd "Mobile app for tracking fitness goals"
+
+# Design implementation based on PRD
+agent majestic-engineer:plan:architect "Design user authentication system"
+
+# Create commit and PR
+/majestic-engineer:git:commit
+/majestic-engineer:git:create-pr
+```
+
+[[Home]] | [[Getting-Started]]
