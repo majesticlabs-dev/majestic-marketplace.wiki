@@ -5,6 +5,9 @@
 ## Quick Links
 
 - [[Getting Started]] - Installation and first steps
+- [[MCP-Servers]] - Optional MCP server integrations
+- [[Global-CLAUDE-MD]] - ~/.claude/CLAUDE.md recommendations
+- [[Environment-Variables]] - ENV settings
 
 ## Available Plugins
 
