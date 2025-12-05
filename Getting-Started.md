@@ -24,13 +24,21 @@ claude /plugin install majestic-company     # Business operations
 claude /plugin install majestic-tools       # Claude Code customization
 ```
 
-## Step 3: Initialize Your Project
+## ⭐ Step 3: Initialize Your Project
+
+**This is the most important step.** Run this in your project directory:
 
 ```bash
 /majestic:init-agents-md
 ```
 
-Creates AGENTS.md, .agents.yml, and CLAUDE.md. Auto-detects your tech stack.
+This command:
+- **Auto-detects** your tech stack (Rails, Python, Node, etc.)
+- **Creates AGENTS.md** - Hierarchical guidance for Claude Code
+- **Creates .agents.yml** - Configuration for all workflows
+- **Creates CLAUDE.md** - Symlink to AGENTS.md
+
+All workflows (`/majestic:plan`, `/majestic:build-task`, `/majestic:code-review`) read from this configuration.
 
 ## Step 4: Start Working
 
