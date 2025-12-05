@@ -1,6 +1,35 @@
 # Output Styles
 
-Configure how Claude Code formats its responses using pre-built styling guides.
+Configure how Claude Code formats its responses using the built-in output style system.
+
+## Quick Start
+
+```bash
+# View available styles and select one
+/output-style
+
+# Switch directly to a specific style
+/output-style ultra-concise
+```
+
+## How It Works
+
+Claude Code has a built-in `/output-style` command that swaps the active formatting guide. Output styles are Markdown files that get appended to the system prompt, controlling response format, tone, and structure.
+
+**Locations:**
+- User-level: `~/.claude/output-styles/` (applies to all projects)
+- Project-level: `.claude/output-styles/` (overrides user-level)
+
+## Installing Majestic Styles
+
+The Majestic Marketplace provides additional output styles:
+
+```bash
+# Option 2 in the installer
+curl -fsSL https://raw.githubusercontent.com/majesticlabs-dev/majestic-marketplace/master/install.sh | bash
+```
+
+This downloads styles to `~/.claude/output-styles/`.
 
 ## Available Styles
 
@@ -15,50 +44,58 @@ Configure how Claude Code formats its responses using pre-built styling guides.
 | `genui` | UI/UX. Generated component descriptions. |
 | `html-structured` | Web content. HTML-formatted output. |
 
-## Installation
+## Creating Custom Styles
 
-Output styles are installed via the installer (option 2):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/majesticlabs-dev/majestic-marketplace/master/install.sh | bash
-```
-
-This downloads styles to `~/.claude/output-styles/`.
-
-## How to Use
-
-### Option 1: Add to CLAUDE.md (Persistent)
-
-Append your preferred style to your global or project CLAUDE.md:
+### Using the Command
 
 ```bash
-# Global (applies to all projects)
-cat ~/.claude/output-styles/ultra-concise.md >> ~/.claude/CLAUDE.md
-
-# Project-specific
-cat ~/.claude/output-styles/bullet-points.md >> ./CLAUDE.md
+/output-style:new my-style "Description of my custom style"
 ```
 
-### Option 2: Reference in Prompts (Per-Session)
+This creates a new style file you can edit.
 
-Tell Claude to use a specific style at the start of your session:
+### Manual Creation
 
-```
-Use the formatting guidelines from ~/.claude/output-styles/bullet-points.md
-```
-
-### Option 3: Include in Custom Commands
-
-Reference a style in your custom command files:
+Create a Markdown file in `~/.claude/output-styles/my-style.md`:
 
 ```markdown
 ---
-description: My custom command
+name: my-style
+description: My custom formatting guide
+keep-coding-instructions: true
 ---
 
-Follow the output format defined in ~/.claude/output-styles/table-based.md.
+# Output Style: My Style
 
-[rest of command...]
+[Your formatting instructions here...]
+
+## Response Format
+- Use bullet points for lists
+- Keep explanations brief
+- Show code before explaining
+```
+
+**Frontmatter fields:**
+- `name`: Style identifier (used with `/output-style <name>`)
+- `description`: Shown in the style picker menu
+- `keep-coding-instructions`: If true, preserves Claude Code's default coding instructions
+
+## Settings-Based Configuration
+
+You can also set the default style in settings:
+
+**User settings** (`~/.claude/settings.json`):
+```json
+{
+  "outputStyle": "ultra-concise"
+}
+```
+
+**Project settings** (`.claude/settings.local.json`):
+```json
+{
+  "outputStyle": "bullet-points"
+}
 ```
 
 ## Style Details
@@ -73,7 +110,6 @@ Follow the output format defined in ~/.claude/output-styles/table-based.md.
 - Hierarchical bullet structure
 - Clear visual hierarchy with indentation
 - Good for technical documentation and analysis
-- Currently active in this wiki
 
 ### table-based
 - Tabular format for comparisons
@@ -92,8 +128,7 @@ Follow the output format defined in ~/.claude/output-styles/table-based.md.
 
 ### tts-summary
 - Optimized for text-to-speech
-- Short sentences
-- No special characters
+- Short sentences, no special characters
 - Clear pronunciation
 
 ### genui
@@ -106,18 +141,15 @@ Follow the output format defined in ~/.claude/output-styles/table-based.md.
 - Good for web content or email templates
 - Semantic structure
 
-## Switching Styles
+## Output Styles vs CLAUDE.md
 
-To switch from one style to another:
+| Aspect | Output Styles | CLAUDE.md |
+|--------|---------------|-----------|
+| Purpose | Formatting & response structure | Project context & instructions |
+| Switched via | `/output-style` command | File editing |
+| Scope | Can be toggled per-session | Always active |
+| Location | `output-styles/` directory | Project root or `~/.claude/` |
 
-1. Edit your CLAUDE.md file
-2. Remove the old style section
-3. Add the new style content
-4. Restart Claude Code session
-
-Or simply tell Claude:
-```
-Switch to ultra-concise output style
-```
+Use output styles for formatting preferences. Use CLAUDE.md for project-specific context, coding guidelines, and persistent instructions.
 
 [[Home]] | [[Getting-Started]] | [[Global-CLAUDE-MD]]
