@@ -1,0 +1,67 @@
+# Majestic Marketplace
+
+**The Ultimate Company Management Toolkit** - AI-powered Claude Code plugins covering every business function: Engineering, Marketing, Sales, and Company Operations.
+
+## Quick Links
+
+- [[Getting Started]] - Installation and first steps
+- [[Plugin Overview]] - All plugins at a glance
+
+## Available Plugins
+
+| Plugin | Focus | Agents | Commands | Skills |
+|--------|-------|--------|----------|--------|
+| [[majestic-engineer]] | Language-agnostic engineering workflows | 20 | 20 | 12 |
+| [[majestic-rails]] | Ruby on Rails development | 23 | 4 | 9 |
+| [[majestic-python]] | Python development | 3 | - | - |
+| [[majestic-react]] | React/TypeScript development | 3 | - | 3 |
+| [[majestic-marketing]] | SEO, content, and AI visibility | 14 | 2 | 25 |
+| [[majestic-sales]] | Sales acceleration and revenue | - | 1 | 6 |
+| [[majestic-company]] | Business operations and strategy | 4 | - | 21 |
+| [[majestic-tools]] | Claude Code customization | 1 | 11 | 4 |
+
+## Installation
+
+```bash
+# Add the marketplace
+claude /plugin marketplace add https://github.com/majesticlabs-dev/majestic-marketplace
+
+# Install any plugin
+claude /plugin install majestic-engineer
+claude /plugin install majestic-rails
+claude /plugin install majestic-marketing
+# ... etc
+```
+
+## By Business Function
+
+### Engineering
+- **[[majestic-engineer]]** - Planning, reviewing, debugging, shipping (works with any tech stack)
+- **[[majestic-rails]]** - Ruby on Rails specific workflows and conventions
+- **[[majestic-python]]** - Python 3.12+ with uv, ruff, FastAPI
+- **[[majestic-react]]** - Modern React with TypeScript, hooks, testing
+
+### Marketing  
+- **[[majestic-marketing]]** - SEO optimization, content creation, GEO (AI visibility), branding
+
+### Sales
+- **[[majestic-sales]]** - Sales funnels, playbooks, prospecting, proposals
+
+### Operations
+- **[[majestic-company]]** - Strategy, hiring, legal, fundraising, startup planning
+
+### Meta
+- **[[majestic-tools]]** - Create custom agents, commands, hooks for Claude Code
+
+## Recommended Workflow
+
+Most users should start with:
+
+1. **`/majestic:init-agents-md`** - Initialize your project with AGENTS.md configuration
+2. **`/majestic:plan`** - Create implementation plans for features
+3. **`/majestic:build-task`** - Autonomous task implementation
+
+## Support
+
+- [GitHub Issues](https://github.com/majesticlabs-dev/majestic-marketplace/issues)
+- [Plugin Documentation](https://docs.anthropic.com/en/docs/claude-code/plugins)
