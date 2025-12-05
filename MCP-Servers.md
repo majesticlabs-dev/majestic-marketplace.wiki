@@ -1,28 +1,52 @@
-# MCP Servers
+# MCP Servers & Recommended Plugins
 
-Optional MCP (Model Context Protocol) servers and integrations that enhance plugin functionality.
+Optional integrations that enhance plugin functionality.
 
-## osgrep
+## Recommended Plugins
 
-**Used by:** All codebase exploration and search tasks
+Third-party Claude Code plugins that complement the Majestic suite.
+
+### osgrep
 
 Semantic code search with natural language queries - find code by intent, not just keywords. Saves ~20% tokens and provides 30% speedup.
 
 **Installation:**
 ```bash
 npm install -g osgrep
-osgrep setup              # Downloads embedding models (~150MB)
-osgrep install-claude-code # Integrates with Claude Code
+osgrep setup               # Downloads embedding models (~150MB)
+osgrep install-claude-code # Adds marketplace + installs plugin
 ```
 
-The plugin automatically starts/stops the background server via hooks. Index your repo for best results:
+Index your repo for best results:
 ```bash
 osgrep index
 ```
 
 **Repository:** [Ryandonofrio3/osgrep](https://github.com/Ryandonofrio3/osgrep)
 
-## Sequential Thinking
+### Beads
+
+Dependency-aware issue tracking - issues chained like beads with blocking relationships.
+
+**Installation:**
+```bash
+# macOS
+brew tap steveyegge/beads && brew install bd
+
+# Then in Claude Code:
+/plugin marketplace add steveyegge/beads
+/plugin install beads
+```
+
+**Repository:** [steveyegge/beads](https://github.com/steveyegge/beads)
+
+---
+
+## MCP Servers
+
+Add to `~/.claude/settings.json` and restart Claude Code.
+
+### Sequential Thinking
 
 **Required for:** `ultra-options`, `ultrathink-task`, `new-agent` commands
 
@@ -39,9 +63,7 @@ Deep analysis and multi-step reasoning capabilities.
 }
 ```
 
-**Location:** `~/.claude/settings.json`
-
-## Perplexity
+### Perplexity
 
 **Used by:** `best-practices-researcher`, `question` command
 
@@ -61,7 +83,7 @@ Real-time web search for research tasks.
 }
 ```
 
-## Linear
+### Linear
 
 **Used by:** `backlog-manager` skill (Linear backend)
 
@@ -78,29 +100,7 @@ Task management integration.
 }
 ```
 
-## Beads
-
-**Used by:** `task-fetcher`, `task-status-updater`, `build-task`
-
-Local issue tracking with dependency management.
-
-```json
-{
-  "mcpServers": {
-    "beads": {
-      "command": "npx",
-      "args": ["-y", "@anthropic/mcp-beads"]
-    }
-  }
-}
-```
-
-**Installation:**
-```bash
-curl -fsSL https://raw.githubusercontent.com/steveyegge/beads/main/install.sh | bash
-```
-
-## Browser MCP
+### Browser MCP
 
 **Used by:** `frontend-design` skill, `visual-validator` agent
 
