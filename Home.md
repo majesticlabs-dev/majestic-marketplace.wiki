@@ -5,7 +5,6 @@
 ## Quick Links
 
 - [[Getting Started]] - Installation and first steps
-- [[Plugin Overview]] - All plugins at a glance
 
 ## Available Plugins
 
