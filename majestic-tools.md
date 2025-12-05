@@ -132,14 +132,17 @@ codex login
 Get alternative perspectives on architecture and design decisions:
 
 ```bash
-# Use all available LLMs
+# Use all available LLMs (default models)
 /external-llm:brainstorm Should we use Redis or PostgreSQL for caching?
 
 # Use specific LLM
 /external-llm:brainstorm --llm codex What's the best API structure?
 
-# Use specific model
-/external-llm:brainstorm --model gpt-5.1-codex-max Critical architecture decision
+# Use Codex with max model (auto-infers --llm codex)
+/external-llm:brainstorm --codex-model gpt-5.1-codex-max Critical architecture decision
+
+# Both LLMs with custom models each
+/external-llm:brainstorm --codex-model gpt-5.1-codex-max --gemini-model gemini-2.5-pro Compare approaches
 ```
 
 **Output includes:**
