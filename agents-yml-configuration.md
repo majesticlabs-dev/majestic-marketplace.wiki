@@ -115,6 +115,43 @@ review_topics_path: docs/agents/review-topics.md
 | `testing` | Testing framework | `vitest` \| `jest` \| `playwright` \| `cypress` \| `none` | (none) |
 | `deployment` | Deployment platform | `vercel` \| `cloudflare` \| `netlify` \| `railway` \| `none` | (none) |
 
+### Quality Gate Fields
+
+| Field | Description | Values | Default |
+|-------|-------------|--------|---------|
+| `quality_gate.reviewers` | List of reviewers to run | list of agent names | (tech-stack defaults) |
+
+**Behavior:** When configured, the list **completely overrides** the default reviewers. Omit the section to use tech-stack defaults.
+
+#### Available Reviewers
+
+| Reviewer | Plugin | Description |
+|----------|--------|-------------|
+| `security-review` | majestic-engineer | OWASP Top 10, secrets, vulnerabilities |
+| `test-reviewer` | majestic-engineer | Test coverage, quality, edge cases |
+| `project-topics-reviewer` | majestic-engineer | Custom rules from review_topics_path |
+| `simplicity-reviewer` | majestic-engineer | Complexity and overengineering |
+| `pragmatic-rails-reviewer` | majestic-rails | Rails conventions, thin controllers |
+| `performance-reviewer` | majestic-rails | N+1 queries, slow operations |
+| `data-integrity-reviewer` | majestic-rails | Migration safety, constraints |
+| `dhh-code-reviewer` | majestic-rails | DHH's strict Rails philosophy |
+| `python-reviewer` | majestic-python | Python conventions and idioms |
+| `react-reviewer` | majestic-react | React best practices, hooks, a11y |
+| `codex-reviewer` | majestic-tools | External LLM (OpenAI Codex) |
+| `gemini-reviewer` | majestic-tools | External LLM (Google Gemini) |
+
+#### Example
+
+```yaml
+quality_gate:
+  reviewers:
+    - security-review
+    - pragmatic-rails-reviewer
+    - performance-reviewer
+    - test-reviewer
+    - project-topics-reviewer
+```
+
 ## Complete Examples
 
 ### Rails Project
@@ -144,6 +181,15 @@ task_management: github
 workflow: worktrees
 branch_naming: type/issue-desc
 review_topics_path: docs/agents/review-topics.md
+
+# Quality Gate
+quality_gate:
+  reviewers:
+    - security-review
+    - pragmatic-rails-reviewer
+    - performance-reviewer
+    - test-reviewer
+    - project-topics-reviewer
 ```
 
 ### Python Project
@@ -164,6 +210,14 @@ database: postgres
 task_management: linear
 workflow: branches
 branch_naming: issue-desc
+
+# Quality Gate
+quality_gate:
+  reviewers:
+    - security-review
+    - python-reviewer
+    - test-reviewer
+    - project-topics-reviewer
 ```
 
 ### Node/Next.js Project
@@ -187,6 +241,14 @@ deployment: vercel
 task_management: github
 workflow: worktrees
 branch_naming: type/issue-desc
+
+# Quality Gate
+quality_gate:
+  reviewers:
+    - security-review
+    - react-reviewer
+    - test-reviewer
+    - project-topics-reviewer
 ```
 
 ## Reading Config in Scripts
@@ -224,7 +286,7 @@ export AGENTS_CONFIG=".my-config.yml"
 
 | Agent | Config Fields Used |
 |-------|--------------------|
-| `quality-gate` | `tech_stack`, `review_topics_path` |
+| `quality-gate` | `tech_stack`, `app_status`, `review_topics_path`, `quality_gate.reviewers` |
 | `workspace-setup` | `workflow`, `branch_naming` |
 | `task-fetcher` | `task_management` |
 | `task-status-updater` | `task_management` |
