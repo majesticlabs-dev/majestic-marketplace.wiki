@@ -117,6 +117,30 @@ Browser automation for UI testing and screenshots.
 }
 ```
 
+### Playwright
+
+**Used by:** Browser automation, web testing, screenshot capture
+
+Microsoft's official Playwright MCP server for full browser control.
+
+```json
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    }
+  }
+}
+```
+
+**Or via CLI:**
+```bash
+claude mcp add playwright npx @playwright/mcp@latest
+```
+
+**Repository:** [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp)
+
 ## Applying Changes
 
 After editing `~/.claude/settings.json`, restart Claude Code to load the MCP servers.
