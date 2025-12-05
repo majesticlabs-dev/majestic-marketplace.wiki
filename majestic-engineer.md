@@ -18,7 +18,7 @@ After installing, initialize your project:
 
 This creates:
 - **AGENTS.md** - Human-readable guidance for Claude
-- **[[agents-yml-configuration|.agents.yml]]** - Machine-readable config for commands
+- **[[agents-yml-configuration]]** - Machine-readable config for commands
 - **CLAUDE.md** - Symlink to AGENTS.md
 
 ## Recommended Workflows
