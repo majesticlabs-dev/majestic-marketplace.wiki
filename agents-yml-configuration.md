@@ -20,7 +20,8 @@ Machine-readable project configuration for Claude Code commands and agents.
 ```
 Project Root/
 ├── AGENTS.md          # Human-readable guidance (WHAT/WHY/HOW)
-├── .agents.yml        # Machine-readable config (this file)
+├── .agents.yml        # Machine-readable config (team/project)
+├── .agents.local.yml  # Personal overrides (not tracked in git)
 └── CLAUDE.md          # Symlink to AGENTS.md
 ```
 
@@ -251,11 +252,75 @@ quality_gate:
     - project-topics-reviewer
 ```
 
+## Local Overrides (.agents.local.yml)
+
+For personal preferences that shouldn't be tracked in git, create `.agents.local.yml`:
+
+```yaml
+# .agents.local.yml - Personal overrides (not tracked in git)
+workflow: worktrees          # Override team's default branch workflow
+branch_naming: user/desc     # Personal branch naming preference
+
+# Override quality gate reviewers (replaces team list entirely):
+# quality_gate:
+#   reviewers:
+#     - security-review
+#     - simplicity-reviewer
+```
+
+### Merge Behavior
+
+| Priority | Source | Description |
+|----------|--------|-------------|
+| 1 (highest) | `.agents.local.yml` | Personal overrides |
+| 2 | `.agents.yml` | Team/project config |
+| 3 (lowest) | Hardcoded defaults | Fallback values |
+
+**Key behaviors:**
+- Local values override team values key-by-key (deep merge)
+- If both files have same key, local wins
+- For nested sections (`quality_gate`), local replaces entire section
+- If `AGENTS_CONFIG` env var is set, local file is ignored
+
+### Creating Local Config
+
+**Option 1:** Via init command (when `.agents.yml` is tracked):
+
+```bash
+/majestic:init-agents-md
+# Answer "Yes" to "Do you want personal config overrides?"
+```
+
+**Option 2:** Manual creation:
+
+```bash
+# Create the file
+cat > .agents.local.yml << 'EOF'
+# .agents.local.yml - Personal overrides (not tracked in git)
+workflow: worktrees
+branch_naming: user/desc
+EOF
+
+# Add to .gitignore
+echo ".agents.local.yml" >> .gitignore
+```
+
 ## Reading Config in Scripts
 
 ```bash
-# Read single value with fallback
-TECH=$(grep "tech_stack:" "${AGENTS_CONFIG:-.agents.yml}" 2>/dev/null | awk '{print $2}')
+# Config reader with local override support
+config_get() {
+  local key="$1" val=""
+  if [ -z "${AGENTS_CONFIG:-}" ]; then
+    val=$(grep "^${key}:" .agents.local.yml 2>/dev/null | head -1 | awk '{print $2}')
+    [ -z "$val" ] && val=$(grep "^${key}:" .agents.yml 2>/dev/null | head -1 | awk '{print $2}')
+  else
+    val=$(grep "^${key}:" "$AGENTS_CONFIG" 2>/dev/null | head -1 | awk '{print $2}')
+  fi
+  echo "$val"
+}
+
+TECH=$(config_get tech_stack)
 TECH=${TECH:-generic}
 
 # Check boolean-like values
