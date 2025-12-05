@@ -16,6 +16,11 @@ After installing, initialize your project:
 /majestic:init-agents-md
 ```
 
+This creates:
+- **AGENTS.md** - Human-readable guidance for Claude
+- **[[agents-yml-configuration|.agents.yml]]** - Machine-readable config for commands
+- **CLAUDE.md** - Symlink to AGENTS.md
+
 ## Recommended Workflows
 
 ### PRD-First (New Products/Features)
@@ -124,7 +129,7 @@ After installing, initialize your project:
 | `workflows:build-task` | Autonomous task implementation |
 | `workflows:debug` | Debug errors and failures |
 | `workflows:guided-prd` | Discover product idea through questions |
-| `workflows:init-agents-md` | Initialize AGENTS.md |
+| `workflows:init-agents-md` | Initialize AGENTS.md and [[agents-yml-configuration|.agents.yml]] |
 | `workflows:plan` | Transform descriptions into plans |
 | `workflows:prd` | Create Product Requirements Document |
 | `workflows:question` | Answer questions without coding |
@@ -161,4 +166,20 @@ agent majestic-engineer:plan:architect "Design user authentication system"
 /majestic-engineer:git:create-pr
 ```
 
-[[Home]] | [[Getting-Started]]
+## Configuration
+
+Commands read project settings from [[agents-yml-configuration|.agents.yml]]. Key fields:
+
+| Field | Used By |
+|-------|---------|
+| `tech_stack` | `quality-gate`, `code-review`, `debug` |
+| `task_management` | `build-task`, `task-fetcher`, `backlog` |
+| `workflow` | `workspace-setup`, `build-task` |
+| `branch_naming` | `workspace-setup`, `create-pr` |
+| `review_topics_path` | `quality-gate`, `code-review` |
+
+See [[agents-yml-configuration]] for full reference.
+
+---
+
+[[Home]] | [[Getting-Started]] | [[agents-yml-configuration]]

@@ -1,0 +1,234 @@
+# .agents.yml Configuration
+
+Machine-readable project configuration for Claude Code commands and agents.
+
+## Overview
+
+`.agents.yml` is the central configuration file that stores project-specific settings. Commands like `/majestic:code-review`, `/majestic:build-task`, and `/git:create-pr` read this file automatically.
+
+### Why YAML?
+
+| Benefit | Description |
+|---------|-------------|
+| **Machine-readable** | Easy parsing with `grep` and `awk` |
+| **Cross-shell compatible** | Works in bash, zsh, and scripts |
+| **Single source of truth** | Config in one place, referenced everywhere |
+| **Human-editable** | Simple to update manually |
+
+### Architecture
+
+```
+Project Root/
+├── AGENTS.md          # Human-readable guidance (WHAT/WHY/HOW)
+├── .agents.yml        # Machine-readable config (this file)
+└── CLAUDE.md          # Symlink to AGENTS.md
+```
+
+**AGENTS.md** should reference the config file:
+
+```markdown
+# Project Name
+
+Load config: @.agents.yml
+```
+
+## Quick Start
+
+### Generate Automatically
+
+```bash
+/majestic:init-agents-md
+```
+
+This interactively gathers your preferences and creates `.agents.yml`.
+
+### Manual Creation
+
+Create `.agents.yml` in your project root:
+
+```yaml
+# .agents.yml - Project configuration for Claude Code commands
+default_branch: main
+tech_stack: rails
+app_status: development
+task_management: github
+workflow: worktrees
+branch_naming: type/issue-desc
+review_topics_path: docs/agents/review-topics.md
+```
+
+## Configuration Reference
+
+### Core Fields
+
+| Field | Description | Values | Default |
+|-------|-------------|--------|---------|
+| `default_branch` | Main branch for git operations | branch name | `main` |
+| `tech_stack` | Primary technology stack | `rails` \| `python` \| `node` \| `generic` | `generic` |
+| `app_status` | Application lifecycle stage | `development` \| `production` | `development` |
+| `task_management` | Task tracking system | `github` \| `linear` \| `beads` \| `file` \| `none` | `none` |
+| `workflow` | Feature development workflow | `worktrees` \| `branches` | `branches` |
+| `branch_naming` | Branch naming convention | see below | `feature/desc` |
+| `review_topics_path` | Path to custom review topics | file path | (none) |
+
+#### Branch Naming Conventions
+
+| Value | Pattern | Example |
+|-------|---------|---------|
+| `feature/desc` | `feature/{description}` | `feature/add-auth` |
+| `issue-desc` | `{issue#}-{description}` | `42-add-auth` |
+| `type/issue-desc` | `{type}/{issue#}-{description}` | `feat/42-add-auth` |
+| `user/desc` | `{username}/{description}` | `david/add-auth` |
+
+### Rails-Specific Fields
+
+| Field | Description | Values | Default |
+|-------|-------------|--------|---------|
+| `ruby_version` | Ruby version | version string | auto-detected |
+| `rails_version` | Rails version | version string | auto-detected |
+| `database` | Database type | `sqlite` \| `postgres` \| `mysql` | `sqlite` |
+| `frontend` | Frontend approach | `hotwire` \| `inertia` \| `api-only` | `hotwire` |
+| `css` | CSS framework | `tailwind` \| `bootstrap` \| `none` | `tailwind` |
+| `assets` | Asset pipeline | `propshaft` \| `sprockets` | `propshaft` |
+| `js` | JavaScript strategy | `importmap` \| `esbuild` \| `vite` | `importmap` |
+| `deployment` | Deployment tool | `kamal` \| `fly` \| `heroku` \| `render` | (none) |
+| `extras` | Rails 8 Solid gems | list of gems | (none) |
+
+### Python-Specific Fields
+
+| Field | Description | Values | Default |
+|-------|-------------|--------|---------|
+| `python_version` | Python version | version string | auto-detected |
+| `framework` | Web framework | `fastapi` \| `django` \| `flask` \| `none` | auto-detected |
+| `package_manager` | Package manager | `uv` \| `poetry` \| `pip` | `pip` |
+| `database` | Database type | `postgres` \| `sqlite` \| `none` | `postgres` |
+
+### Node-Specific Fields
+
+| Field | Description | Values | Default |
+|-------|-------------|--------|---------|
+| `node_version` | Node.js version | version string | auto-detected |
+| `framework` | Framework | `nextjs` \| `react` \| `vue` \| `nuxt` \| `svelte` \| `express` \| `fastify` \| `none` | auto-detected |
+| `package_manager` | Package manager | `pnpm` \| `npm` \| `yarn` \| `bun` | `npm` |
+| `typescript` | TypeScript enabled | `true` \| `false` | auto-detected |
+| `styling` | CSS approach | `tailwind` \| `css-modules` \| `styled-components` \| `sass` \| `none` | `tailwind` |
+| `testing` | Testing framework | `vitest` \| `jest` \| `playwright` \| `cypress` \| `none` | (none) |
+| `deployment` | Deployment platform | `vercel` \| `cloudflare` \| `netlify` \| `railway` \| `none` | (none) |
+
+## Complete Examples
+
+### Rails Project
+
+```yaml
+# .agents.yml
+default_branch: main
+app_status: development
+
+# Tech Stack
+tech_stack: rails
+ruby_version: "3.4.1"
+rails_version: "8.0"
+database: postgres
+frontend: hotwire
+css: tailwind
+assets: propshaft
+js: importmap
+deployment: kamal
+extras:
+  - solid_cache
+  - solid_queue
+  - solid_cable
+
+# Workflow
+task_management: github
+workflow: worktrees
+branch_naming: type/issue-desc
+review_topics_path: docs/agents/review-topics.md
+```
+
+### Python Project
+
+```yaml
+# .agents.yml
+default_branch: main
+app_status: development
+
+# Tech Stack
+tech_stack: python
+python_version: "3.12"
+framework: fastapi
+package_manager: uv
+database: postgres
+
+# Workflow
+task_management: linear
+workflow: branches
+branch_naming: issue-desc
+```
+
+### Node/Next.js Project
+
+```yaml
+# .agents.yml
+default_branch: main
+app_status: production
+
+# Tech Stack
+tech_stack: node
+node_version: "22"
+framework: nextjs
+package_manager: pnpm
+typescript: true
+styling: tailwind
+testing: vitest
+deployment: vercel
+
+# Workflow
+task_management: github
+workflow: worktrees
+branch_naming: type/issue-desc
+```
+
+## Reading Config in Scripts
+
+```bash
+# Read single value with fallback
+TECH=$(grep "tech_stack:" "${AGENTS_CONFIG:-.agents.yml}" 2>/dev/null | awk '{print $2}')
+TECH=${TECH:-generic}
+
+# Check boolean-like values
+if grep -q "app_status: production" "${AGENTS_CONFIG:-.agents.yml}" 2>/dev/null; then
+  echo "Production mode - backward compatibility required"
+fi
+```
+
+## Custom Config Path
+
+Override the config filename with `AGENTS_CONFIG`:
+
+```bash
+export AGENTS_CONFIG=".my-config.yml"
+```
+
+## Commands Using This Config
+
+| Command | Config Fields Used |
+|---------|--------------------|
+| `/majestic:code-review` | `tech_stack`, `app_status`, `review_topics_path` |
+| `/majestic:build-task` | `task_management`, `workflow`, `branch_naming` |
+| `/git:create-pr` | `default_branch` |
+| `/git:commit` | `branch_naming` |
+| `/majestic:debug` | `tech_stack` |
+
+## Agents Using This Config
+
+| Agent | Config Fields Used |
+|-------|--------------------|
+| `quality-gate` | `tech_stack`, `review_topics_path` |
+| `workspace-setup` | `workflow`, `branch_naming` |
+| `task-fetcher` | `task_management` |
+| `task-status-updater` | `task_management` |
+
+---
+
+[[Home]] | [[majestic-engineer]] | [[Getting-Started]]
