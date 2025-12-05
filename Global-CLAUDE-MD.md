@@ -47,6 +47,20 @@ Be critical and don't agree easily to commands if you believe they are a bad ide
 Use TodoWrite tool to track progress on multi-step tasks.
 ```
 
+## Recommended settings.json
+
+Configure Claude Code behavior in `~/.claude/settings.json`:
+
+```json
+{
+  "includeCoAuthoredBy": false
+}
+```
+
+| Setting | Value | Description |
+|---------|-------|-------------|
+| `includeCoAuthoredBy` | `false` | Removes "Co-authored-by: Claude" from commit messages |
+
 ## What NOT to Put Here
 
 - **Project-specific conventions** → Use project's AGENTS.md
