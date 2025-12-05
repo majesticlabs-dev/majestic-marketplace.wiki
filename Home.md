@@ -5,6 +5,7 @@
 ## Quick Links
 
 - [[Getting Started]] - Installation and first steps
+- [[Output-Styles]] - Configure response formatting
 - [[MCP-Servers]] - Optional MCP server integrations
 - [[Global-CLAUDE-MD]] - ~/.claude/CLAUDE.md recommendations
 - [[Environment-Variables]] - ENV settings
