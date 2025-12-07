@@ -45,6 +45,26 @@ This creates:
 /majestic:build-task LIN-456      # Linear issue
 ```
 
+### Build Task Workflow
+
+The autonomous workflow follows this order:
+
+```
+Fetch → Claim → Workspace → Research? → Plan → Build → Slop Remover
+                                                            ↓
+Ship ← Quality Gate ← Verify ←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←┘
+  ↓         ↓           ↓
+Done    Fix Loop ←←←←←←←┘
+```
+
+**Key insight:** Verification runs BEFORE quality review. No point reviewing code that doesn't work.
+
+| Step | Agent | Purpose |
+|------|-------|---------|
+| Verify | `always-works-verifier` | Build passes? Tests pass? |
+| Quality Gate | `quality-gate` | Code conventions, security, performance |
+| Fix Loop | `general-purpose` | Address failures, re-verify |
+
 ## Quick Reference
 
 | I want to... | Use this |
