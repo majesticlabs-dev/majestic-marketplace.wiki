@@ -215,6 +215,71 @@ Cost scales with:
 
 **Tip:** Start with round-table for quick perspective, upgrade to debate/deep-dive if needed.
 
+### Save/Resume Functionality
+
+Expert panel discussions are automatically saved after each round, allowing you to pause and resume long discussions or revisit completed panels.
+
+**Session Management:**
+
+```bash
+# List all saved panel sessions
+/expert-panel --list
+
+# Resume an in-progress discussion
+/expert-panel --resume 20251209-150000-microservices-migration
+
+# Export completed panel to markdown
+/expert-panel --export 20251209-150000-microservices-migration
+```
+
+**Automatic Saving:**
+- Sessions are saved to `.claude/panels/` directory
+- Each round is persisted immediately after completion
+- Session files are NOT tracked in git (see `.claude/panels/.gitignore`)
+- Panel ID format: `YYYYMMDD-HHMMSS-topic-slug`
+
+**Resume Behavior:**
+- Loads all previous rounds and expert color assignments
+- Reconstructs context from previous round analyses
+- Continues from the next round (Round N+1)
+- Maintains expert personas and discussion type
+
+**Export Format:**
+- Generates comprehensive markdown report
+- Includes all expert responses with color-coded attribution
+- Contains consensus findings, divergent perspectives, and unique insights
+- Displays actionable recommendations with confidence levels
+- Saved to current directory as `expert-panel-{panel-id}.md`
+
+**Use Cases:**
+- Pause deep-dive discussions and resume later
+- Archive important architectural decisions
+- Share panel discussions with team members
+- Review past expert recommendations
+
+**Example Workflow:**
+
+```bash
+# Day 1: Start complex deep-dive discussion
+/expert-panel How should we architect our payment system?
+# ... Round 1 completes, auto-saved ...
+# ... Round 2 completes, auto-saved ...
+# (Need to step away)
+
+# Day 2: Check saved sessions
+/expert-panel --list
+# 📋 20251209-150000-payment-system-architecture
+#    Status: in_progress | Rounds: 2 | ...
+
+# Resume the discussion
+/expert-panel --resume 20251209-150000-payment-system-architecture
+# ... Round 3 completes, status → completed ...
+
+# Export for team review
+/expert-panel --export 20251209-150000-payment-system-architecture
+# ✅ Exported to: expert-panel-20251209-150000-payment-system-architecture.md
+```
+
 ---
 
 ## External LLM Integration
