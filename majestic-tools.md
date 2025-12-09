@@ -350,7 +350,11 @@ Add to `~/.claude/settings.json`:
 /majestic-guide "write tests for my Rails model"
 /majestic-guide "optimize database queries"
 
-# Get external perspectives
+# Get expert panel perspectives
+/expert-panel "Should we migrate from monolith to microservices?"
+/expert-panel "What's the best authentication strategy?"
+
+# Get external LLM perspectives
 /external-llm:brainstorm "Monorepo vs polyrepo for microservices?"
 /external-llm:review --branch
 
