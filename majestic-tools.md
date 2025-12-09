@@ -1,6 +1,6 @@
 # majestic-tools
 
-Claude Code customization tools. Includes 6 agents, 13 commands, 4 skills, and 2 hooks.
+Claude Code customization tools. Includes 8 agents, 15 commands, 5 skills, and 2 hooks.
 
 ## Installation
 
@@ -13,6 +13,7 @@ claude /plugin install majestic-tools
 | I want to... | Use this |
 |--------------|----------|
 | Find the right tool for my task | `/majestic-guide "what I want to do"` |
+| Get expert perspectives on difficult questions | `/expert-panel "topic"` |
 | Get external LLM perspectives | `/external-llm:brainstorm "question"` |
 | Get external code review | `/external-llm:review` |
 | Create a new agent | `/majestic-tools:meta:new-agent` |
@@ -27,6 +28,8 @@ claude /plugin install majestic-tools
 | Agent | Description |
 |-------|-------------|
 | `reasoning-verifier` | Verify LLM reasoning using RCoT - detect hallucinations |
+| `expert-perspective` | Simulate an expert's perspective with authentic voice |
+| `expert-panel-discussion` | Orchestrate multi-round expert panel discussions |
 | `codex-brainstorm` | Get GPT-5.1 perspectives on architecture/design |
 | `gemini-brainstorm` | Get Gemini 3 perspectives on architecture/design |
 | `codex-reviewer` | Code review from OpenAI Codex |
@@ -39,6 +42,7 @@ claude /plugin install majestic-tools
 | Command | Description |
 |---------|-------------|
 | `/majestic-guide` | Guide to the right skill, command, or agent |
+| `/expert-panel` | Lead a panel of experts to explore difficult questions |
 
 ### external-llm
 | Command | Description |
@@ -91,6 +95,125 @@ Warns when code files exceed a configurable line limit after Write/Edit operatio
 Triggers Raycast confetti celebration when Claude completes a task.
 
 **Requires:** macOS + [Raycast](https://raycast.com)
+
+---
+
+## Expert Panel Discussion System
+
+Assemble a panel of thought leaders to explore difficult questions from multiple perspectives. Get consensus findings, divergent viewpoints, and actionable recommendations through structured expert discussions.
+
+### Quick Start
+
+```bash
+# Ask a difficult question
+/expert-panel Should we migrate from monolith to microservices?
+
+# The system will:
+# 1. Suggest 3-5 relevant experts based on topic
+# 2. Confirm expert list with you
+# 3. Suggest appropriate discussion type
+# 4. Confirm discussion type with you
+# 5. Run structured multi-round discussion
+# 6. Synthesize findings with consensus, divergence, and recommendations
+```
+
+### Discussion Types
+
+| Type | Format | Duration | Best For |
+|------|--------|----------|----------|
+| **round-table** | Single round, all perspectives | 5-10 min | Quick viewpoints, no strong disagreement |
+| **debate** | 2-3 rounds, opposing camps | 10-20 min | Topics with clear opposing views |
+| **consensus-seeking** | 1-3 rounds, iterative refinement | 10-30 min | Decisions needing team alignment |
+| **deep-dive** | 3 rounds, sequential deepening | 20-40 min | Complex strategic decisions |
+
+### How It Works
+
+**1. Expert Selection**
+- System analyzes your topic and suggests 3-5 experts
+- Experts chosen for diversity of perspective and potential disagreement
+- You can accept, modify, add, or remove experts
+
+**Examples of expert domains:**
+- Rails architecture → DHH, Martin Fowler, Sandi Metz
+- Testing philosophy → Kent Beck, Uncle Bob, DHH
+- Business strategy → Seth Godin, Peter Thiel, Naval Ravikant
+- Product design → Ryan Singer, Julie Zhuo, Alan Cooper
+- Security → Troy Hunt, Tanya Janca, Bruce Schneier
+
+**2. Discussion Orchestration**
+- Experts are color-coded (🔴🔵🟢🟡🟣) for visual distinction
+- All experts respond in parallel for efficiency
+- Orchestrator uses sequential thinking to analyze responses
+- Decides whether to continue or conclude based on discussion type
+
+**3. Synthesis**
+Final output includes:
+- **Consensus Findings** - Points where experts agree (high confidence)
+- **Divergent Perspectives** - Areas of disagreement with tradeoff analysis
+- **Unique Insights** - Valuable points raised by only one expert
+- **Actionable Recommendations** - Specific actions with confidence levels
+
+### Example Sessions
+
+**Architecture Decision (Debate):**
+```bash
+/expert-panel Hotwire vs React for our frontend?
+
+# Experts: DHH, Rich Harris, Ryan Singer
+# Type: debate (2-3 rounds)
+# Output: Both positions clearly stated, tradeoffs identified
+# Result: Decision framework based on team size, complexity, time constraints
+```
+
+**Security Strategy (Consensus-seeking):**
+```bash
+/expert-panel Best authentication strategy for our SaaS app?
+
+# Experts: Troy Hunt, Tanya Janca, DHH
+# Type: consensus-seeking (1-3 rounds)
+# Output: Consensus on Devise + 2FA, OAuth for enterprise
+# Result: High-confidence implementation path
+```
+
+**Strategic Planning (Deep-dive):**
+```bash
+/expert-panel How should we approach technical debt?
+
+# Experts: Martin Fowler, Uncle Bob, Sandi Metz
+# Type: deep-dive (3 rounds)
+# Round 1: Surface-level analysis
+# Round 2: Deeper exploration of implications
+# Round 3: Nuanced insights and long-term considerations
+```
+
+### When to Use Expert Panels
+
+✅ **Good use cases:**
+- Important decisions with multiple valid approaches
+- Need diverse perspectives to see tradeoffs
+- Validating or challenging your current thinking
+- Exploring complex topics with many facets
+- High-stakes architectural or strategic decisions
+
+❌ **Skip for:**
+- Simple questions with clear answers
+- Already know the answer, just need execution
+- Speed-critical situations (use direct questions instead)
+- Topics where consensus is obvious
+
+### Cost Considerations
+
+- Round-table (3 experts, 1 round): ~$0.30, 5-10 min
+- Debate (3 experts, 2-3 rounds): ~$0.60-0.90, 10-20 min
+- Consensus-seeking (3 experts, 1-3 rounds): ~$0.30-0.90, 10-30 min
+- Deep-dive (3 experts, 3 rounds): ~$0.90, 20-40 min
+
+Cost scales with:
+- Number of experts (3-5 supported)
+- Number of rounds (1-3)
+- Discussion type
+
+**Tip:** Start with round-table for quick perspective, upgrade to debate/deep-dive if needed.
 
 ---
 
