@@ -5,6 +5,7 @@
 ## Quick Links
 
 - [[Getting Started]] - Installation and first steps
+- [[Writing-Effective-Skills]] - Best practices for creating skills and agents
 - [[Output-Styles]] - Configure response formatting
 - [[MCP-Servers]] - Optional MCP server integrations
 - [[Global-CLAUDE-MD]] - ~/.claude/CLAUDE.md recommendations
@@ -20,7 +21,7 @@
 | [[majestic-react]] | React/TypeScript development | 3 | - | 3 |
 | [[majestic-marketing]] | SEO, content, and AI visibility | 14 | 2 | 25 |
 | [[majestic-sales]] | Sales acceleration and revenue | - | 1 | 6 |
-| [[majestic-company]] | Business operations and strategy | 4 | - | 21 |
+| [[majestic-company]] | Business operations and strategy | 3 | - | 22 |
 | [[majestic-experts]] | Expert panel discussions | 2 | 1 | - |
 | [[majestic-tools]] | Claude Code customization | 6 | 14 | 5 |
 
