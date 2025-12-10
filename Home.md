@@ -21,7 +21,8 @@
 | [[majestic-marketing]] | SEO, content, and AI visibility | 14 | 2 | 25 |
 | [[majestic-sales]] | Sales acceleration and revenue | - | 1 | 6 |
 | [[majestic-company]] | Business operations and strategy | 4 | - | 21 |
-| [[majestic-tools]] | Claude Code customization | 1 | 11 | 4 |
+| [[majestic-experts]] | Expert panel discussions | 2 | 1 | - |
+| [[majestic-tools]] | Claude Code customization | 6 | 14 | 5 |
 
 ## Installation
 
@@ -54,6 +55,7 @@ claude /plugin install majestic-marketing
 - **[[majestic-company]]** - Strategy, hiring, legal, fundraising, startup planning
 
 ### Meta
+- **[[majestic-experts]]** - Expert panel discussions with 22 thought leaders
 - **[[majestic-tools]]** - Create custom agents, commands, hooks for Claude Code
 
 ## Recommended Workflow
