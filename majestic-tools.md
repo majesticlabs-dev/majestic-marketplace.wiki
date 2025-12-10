@@ -59,7 +59,7 @@ claude /plugin install majestic-tools
 | Command | Description |
 |---------|-------------|
 | `meta:list-tools` | List all available tools |
-| `meta:new-agent` | Generate new agent configuration files |
+| `meta:new-agent` | Generate agents with guidance on what makes agents valuable |
 | `meta:new-command` | Generate Claude Code commands |
 | `meta:new-hook` | Create and configure hooks |
 | `meta:new-prompt` | Build prompts following Anthropic best practices |
@@ -75,7 +75,7 @@ claude /plugin install majestic-tools
 | Skill | Description |
 |-------|-------------|
 | `brainstorming` | Refine rough ideas through collaborative questioning |
-| `new-skill` | Create Claude Code skills following best practices |
+| `new-skill` | Create Claude Code skills with guidance on what makes skills valuable |
 | `set-title` | Set terminal window title |
 | `skill-first` | Check for relevant skills before starting tasks |
 
