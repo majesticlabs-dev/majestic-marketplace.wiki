@@ -183,3 +183,20 @@ claude update
 ```
 
 New features and fixes ship frequently - stay current.
+
+## Double Esc to Rewind
+
+Want to try a "what if we..." approach?
+
+```
+Esc Esc
+```
+
+Go wild with an experiment → if it gets weird → double-tap Escape to jump back to a clean checkpoint and revise.
+
+You can rewind:
+- **Conversation only** - Undo Claude's last response
+- **Code only** - Revert file changes
+- **Both** - Full reset to checkpoint
+
+Safe experimentation without fear of breaking things.
