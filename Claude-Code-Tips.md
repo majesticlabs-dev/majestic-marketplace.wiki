@@ -93,3 +93,25 @@ Shows breakdown of:
 - **And more**
 
 X-ray vision for your tokens - useful for debugging why context is filling up fast.
+
+## Headless Mode
+
+Use Claude Code in scripts, CI/CD, or automation with `-p`:
+
+```bash
+# Direct prompt
+claude -p "Fix the lint errors"
+
+# Pipe output to other tools
+claude -p "List all the functions" | grep "async"
+
+# Pipe input from other commands
+git diff | claude -p "Explain these changes"
+```
+
+### Use Cases
+
+- **CI/CD pipelines** - Automated code review, changelog generation
+- **Shell scripts** - AI-powered file processing
+- **Git hooks** - Pre-commit analysis, commit message generation
+- **Chained commands** - Combine with grep, jq, awk for filtered AI output
