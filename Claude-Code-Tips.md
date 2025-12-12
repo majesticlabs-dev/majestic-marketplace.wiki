@@ -200,3 +200,21 @@ You can rewind:
 - **Both** - Full reset to checkpoint
 
 Safe experimentation without fear of breaking things.
+
+## The ! Prefix
+
+Don't waste tokens asking "can you run git status?"
+
+```bash
+! git status
+! npm test
+! ls -la src/
+```
+
+The `!` prefix executes bash instantly and injects the output into context.
+
+- **No model processing** - Runs directly in your shell
+- **No delay** - Instant execution
+- **No wasted tokens** - Output just appears in context
+
+Use it for quick checks before asking Claude to act on the results.
