@@ -4,6 +4,20 @@ Useful tips and tricks for working with Claude Code.
 
 ## Session Management
 
+### Recovering Sessions
+
+Accidentally closed your terminal? Laptop died? No problem.
+
+```bash
+# Pick up your last conversation instantly
+claude --continue
+
+# Choose from any past session
+claude --resume
+```
+
+Context preserved. Momentum restored.
+
 ### Naming Sessions
 
 Name your current session for easy identification and resumption:
