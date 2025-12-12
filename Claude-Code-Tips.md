@@ -138,3 +138,24 @@ Now you get full vim keybindings:
 | `Esc` | Normal mode |
 
 Edit prompts at the speed of thought.
+
+## The # Prefix
+
+Save notes to Claude's memory without opening a file:
+
+```
+# Always use bun instead of npm
+```
+
+Claude asks where to save it (project CLAUDE.md, global ~/.claude/CLAUDE.md, etc.). Memory updated. Keep coding.
+
+### Examples
+
+```
+# Prefer Tailwind over inline styles
+# Run tests with: bundle exec rspec
+# API keys are in .env.local
+# Use snake_case for Ruby, camelCase for JS
+```
+
+Quick way to build up project context over time.
