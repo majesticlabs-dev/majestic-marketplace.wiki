@@ -108,6 +108,23 @@ Shows breakdown of:
 
 X-ray vision for your tokens - useful for debugging why context is filling up fast.
 
+## Status Line Customization
+
+Add context window information to your status line:
+
+```bash
+/statusline
+```
+
+Customize your status line with any information you want. Try prompting Claude to add a progress bar showing the percentage of context currently used.
+
+**Example prompts:**
+- "Add a progress bar showing context usage percentage"
+- "Show tokens used out of total available"
+- "Display current model and context percentage"
+
+Your status line becomes a real-time dashboard for your Claude Code session.
+
 ## Headless Mode
 
 Use Claude Code in scripts, CI/CD, or automation with `-p`:
