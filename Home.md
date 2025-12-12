@@ -5,6 +5,7 @@
 ## Quick Links
 
 - [[Getting Started]] - Installation and first steps
+- [[Claude-Code-Tips]] - Session naming, resuming, and productivity tips
 - [[Writing-Effective-Skills]] - Best practices for creating skills and agents
 - [[Output-Styles]] - Configure response formatting
 - [[MCP-Servers]] - Optional MCP server integrations
