@@ -173,3 +173,13 @@ Claude asks where to save it (project CLAUDE.md, global ~/.claude/CLAUDE.md, etc
 ```
 
 Quick way to build up project context over time.
+
+## Updating Claude Code
+
+Keep your CLI up to date:
+
+```bash
+claude update
+```
+
+New features and fixes ship frequently - stay current.
