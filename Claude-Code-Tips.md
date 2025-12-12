@@ -50,3 +50,29 @@ Shows:
 - **Session metrics** - Count, longest session, streaks
 - **Peak hours** - When you're most active
 - **Favorite model** - Most used model (Sonnet, Opus, Haiku)
+
+## Claude Code Remote
+
+Run tasks in the background on the web, then pull them locally.
+
+### Send to Background
+
+```bash
+& your prompt here
+```
+
+Sends the task to Claude Code on the web to run in the background. You can close your terminal and the task continues.
+
+### Pull Session Locally
+
+```bash
+claude --teleport session_abc123
+```
+
+Pulls and resumes the remote session in your local terminal to continue working.
+
+### Use Cases
+
+- **Long-running tasks** - Start a big refactor, close laptop, teleport back later
+- **Mobile start, desktop finish** - Kick off work from phone, continue on workstation
+- **Parallel work** - Run multiple background tasks while working locally
