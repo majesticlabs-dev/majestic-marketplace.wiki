@@ -76,3 +76,20 @@ Pulls and resumes the remote session in your local terminal to continue working.
 - **Long-running tasks** - Start a big refactor, close laptop, teleport back later
 - **Mobile start, desktop finish** - Kick off work from phone, continue on workstation
 - **Parallel work** - Run multiple background tasks while working locally
+
+## Context Window Inspection
+
+See what's consuming your token window:
+
+```bash
+/context
+```
+
+Shows breakdown of:
+- **System prompt** - Base instructions
+- **MCP servers** - Connected server overhead
+- **Memory files** - CLAUDE.md, AGENTS.md, etc.
+- **Conversation history** - Messages and tool results
+- **And more**
+
+X-ray vision for your tokens - useful for debugging why context is filling up fast.
