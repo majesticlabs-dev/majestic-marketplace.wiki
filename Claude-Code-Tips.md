@@ -115,3 +115,26 @@ git diff | claude -p "Explain these changes"
 - **Shell scripts** - AI-powered file processing
 - **Git hooks** - Pre-commit analysis, commit message generation
 - **Chained commands** - Combine with grep, jq, awk for filtered AI output
+
+## Vim Mode
+
+Enable vim-style editing for your prompts:
+
+```bash
+/vim
+```
+
+Now you get full vim keybindings:
+
+| Key | Action |
+|-----|--------|
+| `h j k l` | Navigate |
+| `w b` | Jump by word |
+| `ciw` | Change word |
+| `dd` | Delete line |
+| `yy` | Yank line |
+| `p` | Paste |
+| `i a` | Insert mode |
+| `Esc` | Normal mode |
+
+Edit prompts at the speed of thought.
