@@ -218,3 +218,14 @@ The `!` prefix executes bash instantly and injects the output into context.
 - **No wasted tokens** - Output just appears in context
 
 Use it for quick checks before asking Claude to act on the results.
+
+## Keyboard Shortcuts
+
+Essential keyboard shortcuts for Claude Code:
+
+| Shortcut | Action |
+|----------|--------|
+| `Option + P` | Select model |
+| `Tab` | Toggle thinking on/off |
+
+Use these shortcuts to quickly switch models or enable/disable thinking mode without typing commands.
