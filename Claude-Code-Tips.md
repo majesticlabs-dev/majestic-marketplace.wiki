@@ -35,3 +35,18 @@ Both commands restore the full conversation context from the named session.
 - **Organization** - Keep related work grouped under meaningful names
 - **Context preservation** - Return to complex tasks without losing progress
 - **Multi-tasking** - Switch between different work streams easily
+
+## Usage Statistics
+
+View your Claude Code usage stats:
+
+```bash
+/stats
+```
+
+Shows:
+- **Activity heatmap** - GitHub-style contribution graph by day/month
+- **Token usage** - Total tokens consumed
+- **Session metrics** - Count, longest session, streaks
+- **Peak hours** - When you're most active
+- **Favorite model** - Most used model (Sonnet, Opus, Haiku)
