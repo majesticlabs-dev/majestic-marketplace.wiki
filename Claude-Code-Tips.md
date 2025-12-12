@@ -227,5 +227,6 @@ Essential keyboard shortcuts for Claude Code:
 |----------|--------|
 | `Option + P` | Select model |
 | `Tab` | Toggle thinking on/off |
+| `Shift + Tab` | Bypass Permissions/Plan Mode/Edit Mode |
 
-Use these shortcuts to quickly switch models or enable/disable thinking mode without typing commands.
+Use these shortcuts to quickly switch models, toggle thinking, or bypass permission checks and modes without typing commands.
