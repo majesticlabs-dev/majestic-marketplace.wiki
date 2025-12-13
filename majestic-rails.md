@@ -1,6 +1,6 @@
 # majestic-rails
 
-Ruby on Rails development tools. Includes 23 specialized agents, 4 commands, and 9 skills.
+Ruby on Rails development tools. Includes 23 specialized agents, 3 commands, and 12 skills.
 
 ## Installation
 
@@ -14,7 +14,7 @@ claude /plugin install majestic-rails
 |------|------|---------|
 | 1 | `/majestic:plan` | Research and create plan (from majestic-engineer) |
 | 2 | `/rails:build` | Implement the plan |
-| 3 | `/rails:code-review` | Smart multi-agent code review |
+| 3 | `/majestic:code-review` | Smart multi-agent code review (auto-detects Rails) |
 
 ## Quick Reference
 
@@ -22,7 +22,7 @@ claude /plugin install majestic-rails
 |--------------|----------|
 | Plan a new feature | `/majestic:plan "feature"` |
 | Build from a plan | `/rails:build docs/plans/feature.md` |
-| Review code changes | `/rails:code-review` |
+| Review code changes | `/majestic:code-review` |
 | Debug Rails issues | `agent rails-debugger` |
 | Fix Rubocop violations | `agent rubocop-fixer` |
 | Optimize database queries | `agent database-optimizer` |
@@ -86,7 +86,8 @@ claude /plugin install majestic-rails
 | Command | Description |
 |---------|-------------|
 | `/rails:build` | Execute work plans efficiently |
-| `/rails:code-review` | Comprehensive code review |
+
+> **Note:** For code review, use `/majestic:code-review` from majestic-engineer (auto-detects Rails).
 
 ## Skills
 
@@ -108,10 +109,10 @@ claude /plugin install majestic-rails
 # Build from a plan
 /rails:build docs/plans/add-user-authentication.md
 
-# Comprehensive code review
-/rails:code-review              # Review current branch vs main
-/rails:code-review #123         # Review PR #123
-/rails:code-review --staged     # Review staged changes
+# Code review (auto-detects Rails)
+/majestic:code-review              # Review current branch vs main
+/majestic:code-review #123         # Review PR #123
+/majestic:code-review --staged     # Review staged changes
 
 # Gemfile management
 /majestic-rails:gemfile:organize

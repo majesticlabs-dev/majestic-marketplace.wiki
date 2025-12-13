@@ -1,6 +1,6 @@
 # majestic-engineer
 
-Language-agnostic engineering workflows. Includes 20 specialized agents, 20 commands, and 12 skills.
+Language-agnostic engineering workflows. Includes 25 specialized agents, 19 commands, and 13 skills.
 
 ## Installation
 
@@ -27,8 +27,8 @@ This creates:
 
 | When | Use | Purpose |
 |------|-----|---------|
-| **Clear idea** | `/majestic:prd` | Generate PRD → architect designs → plan-review validates |
-| **Fuzzy idea** | `/majestic:guided-prd` | Discover through conversation → then runs `/prd` |
+| **Clear idea** | `/majestic:prd` | Batch questions → generate PRD → architect designs |
+| **Fuzzy idea** | `/majestic:prd --guided` | Interactive one-at-a-time discovery → then generates PRD |
 
 ### Plan-First (Features/Bugs/Improvements)
 
@@ -148,10 +148,9 @@ Done    Fix Loop ←←←←←←←┘
 |---------|-------------|
 | `workflows:build-task` | Autonomous task implementation |
 | `workflows:debug` | Debug errors and failures |
-| `workflows:guided-prd` | Discover product idea through questions |
 | `workflows:init-agents-md` | Initialize AGENTS.md and [[agents-yml-configuration|.agents.yml]] |
 | `workflows:plan` | Transform descriptions into plans |
-| `workflows:prd` | Create Product Requirements Document |
+| `workflows:prd` | Create PRD. Use `--guided` for interactive discovery |
 | `workflows:question` | Answer questions without coding |
 | `workflows:ship-it` | Complete checkout workflow |
 
