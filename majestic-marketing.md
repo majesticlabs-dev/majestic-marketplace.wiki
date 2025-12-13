@@ -1,6 +1,6 @@
 # majestic-marketing
 
-Marketing and SEO tools for Claude Code. Includes 14 specialized agents, 2 commands, and 25 skills.
+Marketing and SEO tools for Claude Code. Includes 14 specialized agents, 2 commands, and 26 skills.
 
 ## Installation
 
@@ -17,6 +17,7 @@ claude /plugin install majestic-marketing
 | Optimize for AI citation | `agent llm-optimizer` |
 | Build brand authority | `agent authority-builder` |
 | Generate brand names | `agent namer` |
+| Measure AEO performance | `skill aeo-scorecard` |
 | Create sales page | `skill sales-page` |
 | Design email nurture | `skill email-nurture` |
 | Build content calendar | `skill content-calendar` |
@@ -34,7 +35,7 @@ claude /plugin install majestic-marketing
 | `authority-builder` | E-E-A-T analysis and optimization |
 | `cannibalization-detector` | Keyword overlap detection |
 | `content-auditor` | Content quality audit |
-| `content-planner` | Topic clusters and content calendar |
+| `content-planner` | Topic clusters, content calendar, and buyer persona × journey grids |
 | `content-refresher` | Identify outdated content |
 | `content-writer` | SEO-optimized content creation |
 | `keyword-strategist` | Keyword density, LSI, semantic optimization |
@@ -42,11 +43,11 @@ claude /plugin install majestic-marketing
 | `snippet-hunter` | Featured snippet optimization |
 | `structure-architect` | Header hierarchy, schema, internal linking |
 
-### GEO (AI Visibility)
+### GEO/AEO (AI Visibility)
 | Agent | Description |
 |-------|-------------|
-| `entity-builder` | Brand entity optimization for LLM presence |
-| `llm-optimizer` | Optimize for AI citation (ChatGPT, Perplexity, Gemini) |
+| `entity-builder` | Brand entity optimization, AI citation sources, feature-specific reviews |
+| `llm-optimizer` | 7-step AEO checklist, query fan-out, content chunking |
 | `schema-architect` | Schema.org and llms.txt implementation |
 
 ## Commands
@@ -95,14 +96,65 @@ claude /plugin install majestic-marketing
 | `email-nurture` | Automated email sequences |
 | `retention-system` | Customer retention with health scoring |
 
-## SEO vs GEO
+### GEO/AEO (AI Visibility)
+| Skill | Description |
+|-------|-------------|
+| `aeo-scorecard` | AEO measurement framework with 4 key metrics |
 
-| Aspect | Traditional SEO | GEO Focus |
-|--------|-----------------|-----------|
+## SEO vs GEO vs AEO
+
+| Aspect | Traditional SEO | GEO/AEO Focus |
+|--------|-----------------|---------------|
 | Goal | Rank in search results | Get cited in AI responses |
 | Focus | Keywords + backlinks | Semantic depth + fact-density |
 | Structure | Readable by humans | Extractable by AI |
 | Authority | Domain authority | Citation quality + reputation |
+| Measurement | Rankings, traffic | AI visibility, share of voice, citations |
+
+## AEO (Answer Engine Optimization)
+
+### 7-Step On-Page Checklist
+
+The `llm-optimizer` agent applies this checklist:
+
+1. **Put the Answer First** - Direct answer in first sentence
+2. **Go One Click Deeper** - Context/definitions for credibility
+3. **Reference Original Data** - Proprietary stats and case studies
+4. **Include FAQ Section** - 3+ fan-out sub-questions answered
+5. **Add Structure** - Bullets, tables, explicit headers
+6. **"Taco Bell Test"** - Each section stands alone (chunking)
+7. **Tie Back to Product** - Connect educational content to brand
+
+### AI Citation Strategy
+
+The `entity-builder` agent now focuses on:
+
+- **Mentions > Backlinks** - Contextual mentions matter more than hyperlinks for AEO
+- **Citation Source Targeting** - Find which sites AI cites for your queries (XFunnel)
+- **Feature-Specific Reviews** - Encourage reviewers to mention specific features
+- **Human-First Channels** - YouTube, newsletters, LinkedIn for training data
+
+### AEO Scorecard Metrics
+
+The `aeo-scorecard` skill teaches four key metrics:
+
+| Metric | Definition | Target |
+|--------|------------|--------|
+| **AI Visibility** | Are you recommended for priority queries? | 60%+ |
+| **AI Share of Voice** | Your mentions vs. competitors | Match SEO share |
+| **AI Citations** | Is YOUR site the source? | 30%+ |
+| **Referral Demand** | Traffic from AI (via survey) | Trend growth |
+
+### Buyer Persona × Journey Grid
+
+The `content-planner` agent now builds 3×4 content grids:
+
+| Journey Stage | Persona A | Persona B | Persona C |
+|---------------|-----------|-----------|-----------|
+| **Awareness** | "How do I...?" | "What is...?" | "Why does...?" |
+| **Consideration** | "Best tools for..." | "Compare X vs Y" | "How to choose..." |
+| **Evaluation** | "[Product] features" | "[Product] vs [Competitor]" | "[Product] pricing" |
+| **Decision** | "Can [Product] do...?" | "[Product] ROI" | "Implementation..." |
 
 ## Usage Examples
 
@@ -113,11 +165,20 @@ claude /plugin install majestic-marketing
 # E-E-A-T analysis
 agent majestic-marketing:seo:authority-builder
 
-# Optimize for LLM citation
+# Optimize for LLM citation (with 7-step AEO checklist)
 agent majestic-marketing:seo:llm-optimizer
+
+# Build AI citation sources and entity presence
+agent majestic-marketing:seo:entity-builder
+
+# Plan content with buyer persona × journey grid
+agent majestic-marketing:seo:content-planner
 
 # Generate brand names
 agent majestic-marketing:branding:namer
+
+# Learn AEO measurement framework
+skill majestic-marketing:aeo-scorecard
 
 # 30-day content calendar
 skill majestic-marketing:content-calendar
