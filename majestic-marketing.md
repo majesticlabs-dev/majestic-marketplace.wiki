@@ -1,6 +1,8 @@
 # majestic-marketing
 
-Marketing and SEO tools for Claude Code. Includes 14 specialized agents, 2 commands, and 26 skills.
+Marketing and SEO tools for Claude Code. Includes 14 specialized agents, 3 commands, and 26 skills.
+
+> **New:** See the [[AEO-Strategy-Guide]] for the complete Answer Engine Optimization workflow.
 
 ## Installation
 
@@ -12,6 +14,7 @@ claude /plugin install majestic-marketing
 
 | I want to... | Use this |
 |--------------|----------|
+| **Complete AEO workflow** | `/majestic-marketing:workflows:aeo-workflow` |
 | Quick SEO audit | `/majestic-marketing:workflows:seo-audit` |
 | Comprehensive content check | `/majestic-marketing:workflows:content-check` |
 | Optimize for AI citation | `agent llm-optimizer` |
@@ -54,6 +57,7 @@ claude /plugin install majestic-marketing
 
 | Command | Description |
 |---------|-------------|
+| `workflows:aeo-workflow` | Complete AEO workflow - strategy to measurement |
 | `workflows:content-check` | Comprehensive content check for SEO and AI |
 | `workflows:seo-audit` | Quick SEO audit with recommendations |
 

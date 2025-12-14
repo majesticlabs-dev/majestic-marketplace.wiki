@@ -20,7 +20,7 @@
 | [[majestic-rails]] | Ruby on Rails development | 23 | 4 | 9 |
 | [[majestic-python]] | Python development | 3 | - | - |
 | [[majestic-react]] | React/TypeScript development | 3 | - | 3 |
-| [[majestic-marketing]] | SEO, content, and AI visibility | 14 | 2 | 25 |
+| [[majestic-marketing]] | SEO, content, and AI visibility | 14 | 3 | 26 |
 | [[majestic-sales]] | Sales acceleration and revenue | - | 1 | 6 |
 | [[majestic-company]] | Business operations and strategy | 3 | - | 22 |
 | [[majestic-experts]] | Expert panel discussions | 2 | 1 | - |
@@ -47,8 +47,9 @@ claude /plugin install majestic-marketing
 - **[[majestic-python]]** - Python 3.12+ with uv, ruff, FastAPI
 - **[[majestic-react]]** - Modern React with TypeScript, hooks, testing
 
-### Marketing  
+### Marketing
 - **[[majestic-marketing]]** - SEO optimization, content creation, GEO (AI visibility), branding
+- **[[AEO-Strategy-Guide]]** - Complete Answer Engine Optimization workflow
 
 ### Sales
 - **[[majestic-sales]]** - Sales funnels, playbooks, prospecting, proposals
