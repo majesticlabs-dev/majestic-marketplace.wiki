@@ -5,6 +5,7 @@
 ## Quick Links
 
 - [[Getting Started]] - Installation and first steps
+- [[Workflow-Guide]] - **Plan → Work → Assess → Reflect** - the 4-step engineering loop
 - [[Claude-Code-Tips]] - Session naming, resuming, and productivity tips
 - [[Writing-Effective-Skills]] - Best practices for creating skills and agents
 - [[Output-Styles]] - Configure response formatting
@@ -63,11 +64,15 @@ claude /plugin install majestic-marketing
 
 ## Recommended Workflow
 
-Most users should start with:
+**Plan → Work → Assess → Reflect** - See [[Workflow-Guide]] for full documentation.
 
-1. **`/majestic:init-agents-md`** - Initialize your project with AGENTS.md configuration
-2. **`/majestic:plan`** - Create implementation plans for features
-3. **`/majestic:build-task`** - Autonomous task implementation
+| Step | Command | Purpose |
+|------|---------|---------|
+| Setup | `/majestic:init-agents-md` | Initialize project configuration |
+| **Plan** | `/majestic:plan` | Research + create implementation plans |
+| **Work** | `/majestic:build-task` | Autonomous implementation |
+| **Assess** | `/majestic:code-review` | Multi-angle quality review |
+| **Reflect** | `/majestic-tools:insight:reflect` | Capture lessons for future sessions |
 
 ## Support
 
