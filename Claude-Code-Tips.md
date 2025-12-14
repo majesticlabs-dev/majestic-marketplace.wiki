@@ -245,5 +245,44 @@ Essential keyboard shortcuts for Claude Code:
 | `Option + P` | Select model |
 | `Tab` | Toggle thinking on/off |
 | `Shift + Tab` | Bypass Permissions/Plan Mode/Edit Mode |
+| `Ctrl + O` | Show thinking in verbose mode |
 
 Use these shortcuts to quickly switch models, toggle thinking, or bypass permission checks and modes without typing commands.
+
+## Maximizing Opus 4.5 Performance
+
+Get Opus 4.5 at full power with these settings:
+
+**Update `~/.claude/settings.json`:**
+
+```json
+{
+  "env": {
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "64000",
+    "MAX_THINKING_TOKENS": "31999"
+  }
+}
+```
+
+### What This Does
+
+- **Double output tokens** - 64K output instead of default 32K
+- **Ultrathink always on** - Maximum thinking budget for every response
+- **Deeper reasoning** - More thorough analysis on complex tasks
+
+### Viewing Extended Thinking
+
+Press `Ctrl + O` during a response to see the model's thinking process in verbose mode.
+
+### When to Use
+
+- Complex architectural decisions
+- Multi-file refactoring
+- Debugging difficult issues
+- Planning and design work
+
+### Considerations
+
+- Higher token usage = higher cost
+- May be overkill for simple tasks
+- Use `Option + P` to switch to Haiku for quick operations
