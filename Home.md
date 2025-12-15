@@ -6,6 +6,7 @@
 
 - [[Getting Started]] - Installation and first steps
 - [[Workflow-Guide]] - **Plan → Work → Assess → Reflect** - the 4-step engineering loop
+- [[AI-Capabilities-and-Tools]] - Commands vs Agents vs Skills vs MCP - when to use what
 - [[Claude-Code-Tips]] - Session naming, resuming, and productivity tips
 - [[Writing-Effective-Skills]] - Best practices for creating skills and agents
 - [[Output-Styles]] - Configure response formatting
