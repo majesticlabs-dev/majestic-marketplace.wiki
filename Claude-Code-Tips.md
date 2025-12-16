@@ -136,6 +136,57 @@ Auto-compact triggers at 95% capacity (or 25% remaining), reserving a significan
 
 Most power users recommend disabling it and managing context manually with `/compact` when needed.
 
+## Smart Compaction
+
+When managing context manually, use smart compaction to preserve valuable context while discarding stale information.
+
+```bash
+/session:smart-compact
+```
+
+This analyzes your conversation and generates an optimized `/compact` command with specific instructions on what to keep, summarize, and discard.
+
+### When to Run Smart Compact
+
+| Timing | Context Level | Why |
+|--------|---------------|-----|
+| After major task completion | 50-70% | Natural checkpoint, clear what to keep |
+| Before starting new feature | 40-60% | Clean slate for new work |
+| When responses slow down | 70-80% | Model struggling with context load |
+| After debugging session | Any | Lots of exploratory cruft to discard |
+
+### When NOT to Run It
+
+- **Context below 30%** - Nothing meaningful to compact
+- **Mid-task with active errors** - Might lose important debugging context
+- **Just started a session** - Nothing accumulated yet
+
+### The Workflow
+
+```
+[Work on feature] → [Complete/commit] → /session:smart-compact → [paste output] → [Start next task]
+```
+
+### Example Output
+
+```
+/compact
+KEEP: PR #45 auth refactor, User model changes in app/models/user.rb,
+test failure at spec/models/user_spec.rb:45.
+SUMMARIZE: Session token research, existing auth patterns.
+DISCARD: Initial file exploration, old grep searches, abandoned JWT approach.
+```
+
+### Pro Tip
+
+Check context level before deciding to compact:
+
+```bash
+/context
+```
+
+**Rule of thumb:** Run `/session:smart-compact` when `/context` shows **50%+ usage** and you've completed a logical unit of work.
+
 ## Status Line Customization
 
 Add context window information to your status line:
