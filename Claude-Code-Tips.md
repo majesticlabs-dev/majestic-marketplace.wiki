@@ -144,6 +144,8 @@ When managing context manually, use smart compaction to preserve valuable contex
 /session:smart-compact
 ```
 
+> **Note:** Requires `majestic-engineer` plugin. Reinstall plugin after updates to pick up new commands.
+
 This analyzes your conversation and generates an optimized `/compact` command with specific instructions on what to keep, summarize, and discard.
 
 ### When to Run Smart Compact
