@@ -108,6 +108,34 @@ Shows breakdown of:
 
 X-ray vision for your tokens - useful for debugging why context is filling up fast.
 
+## Disabling Auto-Compact
+
+Reclaim 20,000-45,000 tokens by disabling automatic context compaction:
+
+```bash
+/config
+```
+
+Navigate to `auto-compact` and set it to `false`.
+
+### Why Disable It?
+
+Auto-compact triggers at 95% capacity (or 25% remaining), reserving a significant buffer. When disabled, you get access to your full context window.
+
+### When to Keep Auto-Compact On
+
+- Exploratory coding with no clear endpoint
+- Long conversational debugging sessions
+- You need the session to continue indefinitely without management
+
+### When to Disable It
+
+- Workflow-based development with clear task boundaries
+- You prefer manual context management
+- You want maximum tokens available per task
+
+Most power users recommend disabling it and managing context manually with `/compact` when needed.
+
 ## Status Line Customization
 
 Add context window information to your status line:
