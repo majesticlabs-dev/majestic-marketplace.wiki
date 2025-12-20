@@ -116,15 +116,33 @@ review_topics_path: docs/agents/review-topics.md
 | `testing` | Testing framework | `vitest` \| `jest` \| `playwright` \| `cypress` \| `none` | (none) |
 | `deployment` | Deployment platform | `vercel` \| `cloudflare` \| `netlify` \| `railway` \| `none` | (none) |
 
-### Quality Gate Fields
+### Toolbox Configuration
 
-| Field | Description | Values | Default |
-|-------|-------------|--------|---------|
-| `quality_gate.reviewers` | List of reviewers to run | list of agent names | (tech-stack defaults) |
+The toolbox system enables **stack-specific tool selection** for workflows like `/majestic:build-task` and `/majestic:quality-gate`. These settings override plugin defaults.
 
-**Behavior:** When configured, the list **completely overrides** the default reviewers. Omit the section to use tech-stack defaults.
+#### Build Task Options
 
-#### Available Reviewers
+| Field | Description | Default |
+|-------|-------------|---------|
+| `toolbox.build_task.coding_styles` | Skills to apply during coding | (plugin defaults) |
+| `toolbox.build_task.executor.build_agent` | Agent for implementation | `general-purpose` |
+| `toolbox.build_task.executor.fix_agent` | Agent for fixes | `general-purpose` |
+
+**Coding styles** are skills (not agents) invoked before building to influence code style.
+
+| Skill | Plugin | Description |
+|-------|--------|-------------|
+| `dhh-coder` | majestic-rails | DHH's 37signals Ruby/Rails philosophy |
+| `tdd-workflow` | majestic-engineer | Test-driven development patterns |
+| `frontend-design` | majestic-engineer | Frontend component design |
+
+#### Quality Gate Options
+
+| Field | Description | Default |
+|-------|-------------|---------|
+| `toolbox.quality_gate.reviewers` | List of reviewer agents | (tech-stack defaults) |
+
+**Behavior:** When configured, the list **completely overrides** the default reviewers. Omit to use tech-stack defaults.
 
 | Reviewer | Plugin | Description |
 |----------|--------|-------------|
@@ -141,16 +159,20 @@ review_topics_path: docs/agents/review-topics.md
 | `codex-reviewer` | majestic-tools | External LLM (OpenAI Codex) |
 | `gemini-reviewer` | majestic-tools | External LLM (Google Gemini) |
 
-#### Example
+#### Complete Toolbox Example
 
 ```yaml
-quality_gate:
-  reviewers:
-    - security-review
-    - pragmatic-rails-reviewer
-    - performance-reviewer
-    - test-reviewer
-    - project-topics-reviewer
+toolbox:
+  build_task:
+    coding_styles:
+      - majestic-rails:dhh-coder
+      - majestic-engineer:tdd-workflow
+  quality_gate:
+    reviewers:
+      - majestic-engineer:qa:security-review
+      - majestic-rails:review:pragmatic-rails-reviewer
+      - majestic-rails:review:performance-reviewer
+      - majestic-engineer:review:project-topics-reviewer
 ```
 
 ## Complete Examples
@@ -183,14 +205,17 @@ workflow: worktrees
 branch_naming: type/issue-desc
 review_topics_path: docs/agents/review-topics.md
 
-# Quality Gate
-quality_gate:
-  reviewers:
-    - security-review
-    - pragmatic-rails-reviewer
-    - performance-reviewer
-    - test-reviewer
-    - project-topics-reviewer
+# Toolbox (optional - uses plugin defaults if omitted)
+toolbox:
+  build_task:
+    coding_styles:
+      - majestic-rails:dhh-coder
+  quality_gate:
+    reviewers:
+      - majestic-engineer:qa:security-review
+      - majestic-rails:review:pragmatic-rails-reviewer
+      - majestic-rails:review:performance-reviewer
+      - majestic-engineer:review:project-topics-reviewer
 ```
 
 ### Python Project
@@ -212,13 +237,14 @@ task_management: linear
 workflow: branches
 branch_naming: issue-desc
 
-# Quality Gate
-quality_gate:
-  reviewers:
-    - security-review
-    - python-reviewer
-    - test-reviewer
-    - project-topics-reviewer
+# Toolbox (optional - uses plugin defaults if omitted)
+toolbox:
+  quality_gate:
+    reviewers:
+      - majestic-engineer:qa:security-review
+      - majestic-python:python-reviewer
+      - majestic-engineer:qa:test-reviewer
+      - majestic-engineer:review:project-topics-reviewer
 ```
 
 ### Node/Next.js Project
@@ -243,13 +269,14 @@ task_management: github
 workflow: worktrees
 branch_naming: type/issue-desc
 
-# Quality Gate
-quality_gate:
-  reviewers:
-    - security-review
-    - react-reviewer
-    - test-reviewer
-    - project-topics-reviewer
+# Toolbox (optional - uses plugin defaults if omitted)
+toolbox:
+  quality_gate:
+    reviewers:
+      - majestic-engineer:qa:security-review
+      - majestic-react:react-reviewer
+      - majestic-engineer:qa:test-reviewer
+      - majestic-engineer:review:project-topics-reviewer
 ```
 
 ## Local Overrides (.agents.local.yml)
@@ -261,11 +288,12 @@ For personal preferences that shouldn't be tracked in git, create `.agents.local
 workflow: worktrees          # Override team's default branch workflow
 branch_naming: user/desc     # Personal branch naming preference
 
-# Override quality gate reviewers (replaces team list entirely):
-# quality_gate:
-#   reviewers:
-#     - security-review
-#     - simplicity-reviewer
+# Override toolbox settings (replaces team list entirely):
+# toolbox:
+#   quality_gate:
+#     reviewers:
+#       - majestic-engineer:qa:security-review
+#       - majestic-engineer:qa:simplicity-reviewer
 ```
 
 ### Merge Behavior
@@ -279,7 +307,7 @@ branch_naming: user/desc     # Personal branch naming preference
 **Key behaviors:**
 - Local values override team values key-by-key (deep merge)
 - If both files have same key, local wins
-- For nested sections (`quality_gate`), local replaces entire section
+- For nested sections (`toolbox`, `toolbox.build_task`, `toolbox.quality_gate`), local replaces entire section
 - If `AGENTS_CONFIG` env var is set, local file is ignored
 
 ### Creating Local Config
@@ -342,7 +370,8 @@ export AGENTS_CONFIG=".my-config.yml"
 | Command | Config Fields Used |
 |---------|--------------------|
 | `/majestic:code-review` | `tech_stack`, `app_status`, `review_topics_path` |
-| `/majestic:build-task` | `task_management`, `workflow`, `branch_naming` |
+| `/majestic:quality-gate` | `tech_stack`, `app_status`, `review_topics_path`, `toolbox.quality_gate.reviewers` |
+| `/majestic:build-task` | `task_management`, `workflow`, `branch_naming`, `toolbox.build_task.coding_styles` |
 | `/git:create-pr` | `default_branch` |
 | `/git:commit` | `branch_naming` |
 | `/majestic:debug` | `tech_stack` |
@@ -351,7 +380,8 @@ export AGENTS_CONFIG=".my-config.yml"
 
 | Agent | Config Fields Used |
 |-------|--------------------|
-| `quality-gate` | `tech_stack`, `app_status`, `review_topics_path`, `quality_gate.reviewers` |
+| `quality-gate` | `tech_stack`, `app_status`, `review_topics_path`, `toolbox.quality_gate.reviewers` |
+| `toolbox-resolver` | `tech_stack`, `toolbox.build_task`, `toolbox.quality_gate` |
 | `workspace-setup` | `workflow`, `branch_naming` |
 | `task-fetcher` | `task_management` |
 | `task-status-updater` | `task_management` |

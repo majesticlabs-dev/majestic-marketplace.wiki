@@ -1,6 +1,6 @@
 # majestic-tools
 
-Claude Code customization tools. Includes 6 agents, 14 commands, and 5 skills.
+Claude Code customization tools. Includes 6 agents, 15 commands, and 5 skills.
 
 ## Installation
 
@@ -13,6 +13,7 @@ claude /plugin install majestic-tools
 | I want to... | Use this |
 |--------------|----------|
 | Find the right tool for my task | `/majestic-guide "what I want to do"` |
+| See all available commands | `/majestic:commands-hud` |
 | Get external LLM perspectives | `/external-llm:brainstorm "question"` |
 | Get external code review | `/external-llm:review` |
 | Create a new agent | `/majestic-tools:meta:new-agent` |
@@ -58,6 +59,7 @@ claude /plugin install majestic-tools
 ### meta
 | Command | Description |
 |---------|-------------|
+| `meta:commands-hud` | Display all commands in a formatted HUD |
 | `meta:list-tools` | List all available tools |
 | `meta:new-agent` | Generate agents with guidance on what makes agents valuable |
 | `meta:new-command` | Generate Claude Code commands |

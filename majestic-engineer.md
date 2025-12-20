@@ -1,6 +1,6 @@
 # majestic-engineer
 
-Language-agnostic engineering workflows. Includes 25 specialized agents, 19 commands, and 13 skills.
+Language-agnostic engineering workflows. Includes 26 specialized agents, 21 commands, and 13 skills.
 
 ## Installation
 
@@ -141,16 +141,18 @@ Done    Fix Loop ←←←←←←←┘
 ### tasks
 | Command | Description |
 |---------|-------------|
-| `tasks:backlog` | Manage backlog across systems |
+| `tasks:new` | Manage backlog items across systems |
 
 ### workflows
 | Command | Description |
 |---------|-------------|
 | `workflows:build-task` | Autonomous task implementation |
+| `workflows:code-review` | Auto-detect tech stack and run appropriate code review |
 | `workflows:debug` | Debug errors and failures |
 | `workflows:init-agents-md` | Initialize AGENTS.md and [[agents-yml-configuration|.agents.yml]] |
 | `workflows:plan` | Transform descriptions into plans |
 | `workflows:prd` | Create PRD. Use `--guided` for interactive discovery |
+| `workflows:quality-gate` | Run quality gate checks with tech stack-aware reviewers |
 | `workflows:question` | Answer questions without coding |
 | `workflows:ship-it` | Complete checkout workflow |
 
@@ -192,7 +194,7 @@ Commands read project settings from [[agents-yml-configuration|.agents.yml]]. Ke
 | Field | Used By |
 |-------|---------|
 | `tech_stack` | `quality-gate`, `code-review`, `debug` |
-| `task_management` | `build-task`, `task-fetcher`, `backlog` |
+| `task_management` | `build-task`, `task-fetcher`, `tasks:new` |
 | `workflow` | `workspace-setup`, `build-task` |
 | `branch_naming` | `workspace-setup`, `create-pr` |
 | `review_topics_path` | `quality-gate`, `code-review` |

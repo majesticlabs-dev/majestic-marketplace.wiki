@@ -174,13 +174,14 @@ Output: A detailed plan covering database schema, OAuth provider setup, controll
 In `.agents.yml`:
 
 ```yaml
-quality_gate:
-  reviewers:
-    - security-review
-    - pragmatic-rails-reviewer
-    - test-reviewer
-    - simplicity-reviewer
-    - project-topics-reviewer
+toolbox:
+  quality_gate:
+    reviewers:
+      - majestic-engineer:qa:security-review
+      - majestic-rails:review:pragmatic-rails-reviewer
+      - majestic-engineer:qa:test-reviewer
+      - majestic-engineer:qa:simplicity-reviewer
+      - majestic-engineer:review:project-topics-reviewer
 ```
 
 ---
@@ -286,7 +287,8 @@ Each session:
 |---------|------|---------|
 | `/majestic:plan [desc]` | Plan | Create implementation plan |
 | `/majestic:build-task [ref]` | Work | Implement from task |
-| `/majestic:code-review` | Assess | Multi-angle review |
+| `/majestic:code-review` | Assess | Multi-angle review (auto-detects tech stack) |
+| `/majestic:quality-gate` | Assess | Run parallel reviewers with tech-stack awareness |
 | `/majestic-tools:insight:reflect` | Reflect | Auto-discover lessons |
 | `/majestic:add-lesson` | Reflect | Manual lesson capture |
 
@@ -297,12 +299,13 @@ Each session:
 tech_stack: rails
 review_topics_path: docs/agents/review-topics.md
 
-quality_gate:
-  reviewers:
-    - security-review
-    - pragmatic-rails-reviewer
-    - test-reviewer
-    - project-topics-reviewer
+toolbox:
+  quality_gate:
+    reviewers:
+      - majestic-engineer:qa:security-review
+      - majestic-rails:review:pragmatic-rails-reviewer
+      - majestic-engineer:qa:test-reviewer
+      - majestic-engineer:review:project-topics-reviewer
 ```
 
 ### Files
