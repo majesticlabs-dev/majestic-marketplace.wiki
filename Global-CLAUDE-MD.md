@@ -78,7 +78,7 @@ Configure Claude Code behavior in `~/.claude/settings.json`:
 
 ## See Also
 
-- [[Getting-Started]] - Run `/majestic:init-agents-md` to set up project files
+- [[Getting-Started]] - Run `/majestic:init` to set up project files
 - [[majestic-engineer]] - More on AGENTS.md structure
 
 [[Home]] | [[Getting-Started]]

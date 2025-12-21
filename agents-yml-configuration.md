@@ -38,7 +38,7 @@ Load config: @.agents.yml
 ### Generate Automatically
 
 ```bash
-/majestic:init-agents-md
+/majestic:init
 ```
 
 This interactively gathers your preferences and creates `.agents.yml`.
@@ -71,6 +71,8 @@ review_topics_path: docs/agents/review-topics.md
 | `workflow` | Feature development workflow | `worktrees` \| `branches` | `branches` |
 | `branch_naming` | Branch naming convention | see below | `feature/desc` |
 | `review_topics_path` | Path to custom review topics | file path | (none) |
+| `session.ledger` | Enable session state checkpointing | `true` \| `false` | `false` |
+| `session.ledger_path` | Path to session ledger file | file path | `.session_ledger.md` |
 
 #### Branch Naming Conventions
 
@@ -315,7 +317,7 @@ branch_naming: user/desc     # Personal branch naming preference
 **Option 1:** Via init command (when `.agents.yml` is tracked):
 
 ```bash
-/majestic:init-agents-md
+/majestic:init
 # Answer "Yes" to "Do you want personal config overrides?"
 ```
 
@@ -381,6 +383,7 @@ export AGENTS_CONFIG=".my-config.yml"
 | Agent | Config Fields Used |
 |-------|--------------------|
 | `quality-gate` | `tech_stack`, `app_status`, `review_topics_path`, `toolbox.quality_gate.reviewers` |
+| `session-checkpoint` | `session.ledger`, `session.ledger_path` |
 | `toolbox-resolver` | `tech_stack`, `toolbox.build_task`, `toolbox.quality_gate` |
 | `workspace-setup` | `workflow`, `branch_naming` |
 | `task-fetcher` | `task_management` |

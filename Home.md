@@ -18,10 +18,11 @@
 
 | Plugin | Focus | Agents | Commands | Skills |
 |--------|-------|--------|----------|--------|
-| [[majestic-engineer]] | Language-agnostic engineering workflows | 20 | 20 | 12 |
+| [[majestic-engineer]] | Language-agnostic engineering workflows | 27 | 22 | 13 |
 | [[majestic-rails]] | Ruby on Rails development | 23 | 4 | 9 |
 | [[majestic-python]] | Python development | 3 | - | - |
 | [[majestic-react]] | React/TypeScript development | 3 | - | 3 |
+| [[majestic-devops]] | Infrastructure-as-Code and DevOps | 1 | - | 8 |
 | [[majestic-marketing]] | SEO, content, and AI visibility | 14 | 3 | 26 |
 | [[majestic-sales]] | Sales acceleration and revenue | - | 1 | 6 |
 | [[majestic-company]] | Business operations and strategy | 3 | - | 22 |
@@ -49,6 +50,7 @@ claude /plugin install majestic-marketing
 - **[[majestic-rails]]** - Ruby on Rails specific workflows and conventions
 - **[[majestic-python]]** - Python 3.12+ with uv, ruff, FastAPI
 - **[[majestic-react]]** - Modern React with TypeScript, hooks, testing
+- **[[majestic-devops]]** - Infrastructure-as-Code with OpenTofu, cloud providers, Cloudflare Workers
 
 ### Marketing
 - **[[majestic-marketing]]** - SEO optimization, content creation, GEO (AI visibility), branding
@@ -71,7 +73,7 @@ claude /plugin install majestic-marketing
 
 | Step | Command | Purpose |
 |------|---------|---------|
-| Setup | `/majestic:init-agents-md` | Initialize project configuration |
+| Setup | `/majestic:init` | Initialize project configuration |
 | **Plan** | `/majestic:plan` | Research + create implementation plans |
 | **Work** | `/majestic:build-task` | Autonomous implementation |
 | **Assess** | `/majestic:code-review` | Multi-angle quality review |

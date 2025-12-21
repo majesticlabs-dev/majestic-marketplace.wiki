@@ -1,6 +1,6 @@
 # majestic-engineer
 
-Language-agnostic engineering workflows. Includes 26 specialized agents, 21 commands, and 13 skills.
+Language-agnostic engineering workflows. Includes 27 specialized agents, 22 commands, and 13 skills.
 
 ## Installation
 
@@ -116,6 +116,7 @@ Done    Fix Loop ←←←←←←←┘
 | `always-works-verifier` | Verify implementations work |
 | `github-resolver` | Resolve CI failures and PR comments |
 | `quality-gate` | Orchestrate parallel code review |
+| `session-checkpoint` | Save session state to ledger file (config-gated) |
 | `ship` | Complete shipping workflow |
 | `task-fetcher` | Fetch tasks from any backend |
 | `task-status-updater` | Update task status |
@@ -136,7 +137,9 @@ Done    Fix Loop ←←←←←←←┘
 | Command | Description |
 |---------|-------------|
 | `session:handoff` | Create handoff plan for new session |
+| `session:ledger-clear` | Clear the session ledger file |
 | `session:pickup` | Resume from previous handoff |
+| `session:smart-compact` | Generate optimized `/compact` command |
 
 ### tasks
 | Command | Description |
