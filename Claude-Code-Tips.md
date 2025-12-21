@@ -330,6 +330,44 @@ Essential keyboard shortcuts for Claude Code:
 
 Use these shortcuts to quickly switch models, toggle thinking, or bypass permission checks and modes without typing commands.
 
+## Thinking Budget (Ultrathink)
+
+Control how hard Claude thinks before responding with magic words in your prompt:
+
+| Magic Word | Thinking Tokens | Use Case |
+|------------|-----------------|----------|
+| `think` | 4,000 | Standard reasoning |
+| `think hard` | 10,000 | Complex problems |
+| `ultrathink` | 31,999 | Maximum depth |
+
+### Usage
+
+Just include the magic word anywhere in your prompt:
+
+```
+ultrathink - how should we architect this payment system?
+```
+
+```
+think hard about the edge cases in this validation logic
+```
+
+### When to Use Each Level
+
+| Level | Best For |
+|-------|----------|
+| `think` | Multi-step problems, debugging |
+| `think hard` | Architecture decisions, complex refactoring |
+| `ultrathink` | Critical decisions, deep analysis, novel problems |
+
+### Combining with Tab Toggle
+
+- **Tab key** toggles thinking on/off entirely
+- Magic words control the *budget* when thinking is on
+- Use `ultrathink` + Tab (if thinking was off) for maximum reasoning
+
+---
+
 ## Maximizing Opus 4.5 Performance
 
 Get Opus 4.5 at full power with these settings:
