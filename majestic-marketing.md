@@ -1,6 +1,6 @@
 # majestic-marketing
 
-Marketing and SEO tools for Claude Code. Includes 14 specialized agents, 3 commands, and 26 skills.
+Marketing and SEO tools for Claude Code. Includes 15 specialized agents, 4 commands, and 31 skills.
 
 > **New:** See the [[AEO-Strategy-Guide]] for the complete Answer Engine Optimization workflow.
 
@@ -14,6 +14,8 @@ claude /plugin install majestic-marketing
 
 | I want to... | Use this |
 |--------------|----------|
+| **Create project style guide** | `/majestic:style-guide:new` |
+| **Verify content claims** | `agent fact-checker` |
 | **Complete AEO workflow** | `/majestic-marketing:workflows:aeo-workflow` |
 | Quick SEO audit | `/majestic-marketing:workflows:seo-audit` |
 | Comprehensive content check | `/majestic-marketing:workflows:content-check` |
@@ -31,6 +33,11 @@ claude /plugin install majestic-marketing
 | Agent | Description |
 |-------|-------------|
 | `namer` | Generate category-defining brand names |
+
+### content
+| Agent | Description |
+|-------|-------------|
+| `fact-checker` | Verify marketing claims and return accuracy score |
 
 ### Traditional SEO
 | Agent | Description |
@@ -57,6 +64,7 @@ claude /plugin install majestic-marketing
 
 | Command | Description |
 |---------|-------------|
+| `/majestic:style-guide:new` | Create project style guide interactively |
 | `workflows:aeo-workflow` | Complete AEO workflow - strategy to measurement |
 | `workflows:content-check` | Comprehensive content check for SEO and AI |
 | `workflows:seo-audit` | Quick SEO audit with recommendations |
@@ -66,12 +74,16 @@ claude /plugin install majestic-marketing
 ### Content & Copy
 | Skill | Description |
 |-------|-------------|
+| `brand-voice` | Codify brand voice into reusable style guide |
+| `content-atomizer` | Transform long-form content into platform-ready assets |
 | `content-calendar` | 30-day content calendar with viral ideas |
 | `content-optimizer` | Content optimization workflow |
 | `content-writer` | Articles with outline-first workflow |
 | `copy-editor` | Review and edit for grammar and style |
 | `hook-writer` | Attention-grabbing hooks |
+| `language` | Sales Safari methodology for customer language research |
 | `linkedin-content` | LinkedIn content with algorithm optimization |
+| `newsletter` | Email newsletter strategy and templates |
 | `power-words` | Emotional trigger words from 18 categories |
 | `seo-audit` | Comprehensive SEO and GEO audit |
 | `slogan-generator` | Marketing slogans with scoring |
@@ -86,7 +98,9 @@ claude /plugin install majestic-marketing
 | `free-tool-arsenal` | Business tech stack with free tools |
 | `irresistible-offer` | Direct response marketing offers |
 | `landing-page-builder` | Structured landing page copy |
+| `lead-magnet` | Lead magnet creation and optimization |
 | `market-research` | Comprehensive research with web data |
+| `marketing-playbook` | Marketing playbook templates |
 | `marketing-strategy` | Interactive strategy builder |
 | `sales-page` | High-converting sales page templates |
 | `traffic-magnet` | Organic traffic acquisition |
@@ -163,6 +177,12 @@ The `content-planner` agent now builds 3×4 content grids:
 ## Usage Examples
 
 ```bash
+# Create project style guide (interactive)
+/majestic:style-guide:new
+
+# Verify marketing claims for accuracy
+agent majestic-marketing:content:fact-checker
+
 # Quick SEO audit
 /majestic-marketing:workflows:seo-audit path/to/content.md
 
