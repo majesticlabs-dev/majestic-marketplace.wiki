@@ -168,7 +168,7 @@ Done    Fix Loop ←←←←←←←┘
 | `check-ci` | Monitor PR CI checks |
 | `create-adr` | Create Architecture Decision Records |
 | `fix-reporter` | Capture solved problems as documentation |
-| `frontend-design` | Create production-grade frontend interfaces |
+| `frontend-design` | Distinctive frontend interfaces with motion patterns and landing page design |
 | `git-worktree` | Manage git worktrees |
 | `hierarchical-agents` | Generate AGENTS.md structure |
 | `mermaid-builder` | Create Mermaid diagrams |
