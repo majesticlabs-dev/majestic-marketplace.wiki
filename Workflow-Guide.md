@@ -1,4 +1,4 @@
-# Workflow Guide: Plan → Work → Assess → Reflect
+# Workflow Guide: Spec → Plan → Work → Assess → Reflect
 
 Engineers don't type code anymore. They orchestrate agents.
 
@@ -7,17 +7,69 @@ Engineers don't type code anymore. They orchestrate agents.
 - **Coding is no longer the bottleneck** - AI writes code faster than humans
 - **Planning and review matter more** - Quality comes from process, not typing speed
 - **Each feature compounds** - Lessons learned make future work easier
+- **Context is everything** - Well-structured rules files make agents dramatically better
 
-## The 4-Step Loop
+## The 5-Step Loop
 
 ```
-┌─────────┐     ┌─────────┐     ┌─────────┐     ┌─────────┐
-│  PLAN   │ ──▶ │  WORK   │ ──▶ │ ASSESS  │ ──▶ │ REFLECT │
-└─────────┘     └─────────┘     └─────────┘     └─────────┘
-     ▲                                               │
-     └───────────────────────────────────────────────┘
-                    (lessons feed back)
+┌─────────┐     ┌─────────┐     ┌─────────┐     ┌─────────┐     ┌─────────┐
+│  SPEC   │ ──▶ │  PLAN   │ ──▶ │  WORK   │ ──▶ │ ASSESS  │ ──▶ │ REFLECT │
+└─────────┘     └─────────┘     └─────────┘     └─────────┘     └─────────┘
+     ▲                                                               │
+     └───────────────────────────────────────────────────────────────┘
+                           (lessons feed back)
 ```
+
+---
+
+## 0. Spec (New Products/Features)
+
+**Goal:** Co-create requirements with AI before any implementation planning.
+
+### Why Spec First?
+
+- AI interviews you until edge cases surface
+- Forces clarity on requirements before committing to architecture
+- Creates shared reference document for entire team
+- Prevents "I know it when I see it" scope creep
+
+### Key Tools
+
+| Tool | Purpose |
+|------|---------|
+| `/majestic:prd` | Batch questions → generate PRD |
+| `/majestic:prd --guided` | One question at a time, interactive discovery |
+| Reasoning model | Turn spec into implementation milestones |
+
+### Workflow
+
+1. **Start with fuzzy idea**
+   ```bash
+   /majestic:prd --guided "Mobile app for tracking fitness goals"
+   ```
+
+2. **AI interviews you**
+   - Goals and success metrics
+   - User personas and journeys
+   - Edge cases and constraints
+   - Non-functional requirements
+
+3. **Co-create spec.md**
+   - Architecture overview
+   - Data models and APIs
+   - Testing strategy
+   - Out of scope (explicit boundaries)
+
+4. **Convert to milestones**
+   - Ask AI to break spec into implementation steps
+   - Each step = one `/majestic:plan` task
+   - Iterate until coherent
+
+### When to Skip
+
+- Bug fixes → go directly to Plan
+- Small improvements → go directly to Plan
+- Clear requirements already documented → go directly to Plan
 
 ---
 
@@ -184,6 +236,33 @@ toolbox:
       - majestic-engineer:review:project-topics-reviewer
 ```
 
+### Multi-Model Review (Second Opinions)
+
+When stuck or uncertain, get a fresh perspective from a different model:
+
+| Tool | Purpose |
+|------|---------|
+| `/majestic-llm:consult` | Quick architecture question to external LLM |
+| `codex-code-reviewer` agent | Code review from OpenAI Codex |
+| `gemini-code-reviewer` agent | Code review from Google Gemini |
+| `codex-architect` agent | Architecture consultation from Codex |
+
+**When to use:**
+- Significant architectural decisions
+- Code that feels over-engineered but you're not sure
+- Security-sensitive changes needing validation
+- When primary model keeps making the same mistake
+
+```bash
+# Get Codex opinion on architecture
+agent majestic-llm:consult:codex-architect "Review the auth system design"
+
+# Get Gemini code review
+agent majestic-llm:review:gemini-code-reviewer
+```
+
+**Rule:** If you can't explain code the AI generated, ask a different model to explain or rewrite it until it's simple enough to own.
+
 ---
 
 ## 4. Reflect
@@ -285,10 +364,14 @@ Each session:
 
 | Command | Step | Purpose |
 |---------|------|---------|
+| `/majestic:prd` | Spec | Generate PRD from requirements |
+| `/majestic:prd --guided` | Spec | Interactive discovery mode |
 | `/majestic:plan [desc]` | Plan | Create implementation plan |
 | `/majestic:build-task [ref]` | Work | Implement from task |
 | `/majestic:code-review` | Assess | Multi-angle review (auto-detects tech stack) |
 | `/majestic:quality-gate` | Assess | Run parallel reviewers with tech-stack awareness |
+| `/majestic-llm:consult` | Assess | Get second opinion from external LLM |
+| `/majestic:pr-review` | Assess | Resolve CI failures and PR comments |
 | `/majestic-tools:insight:reflect` | Reflect | Auto-discover lessons |
 | `/majestic:add-lesson` | Reflect | Manual lesson capture |
 
@@ -316,3 +399,94 @@ toolbox:
 | `.agents.yml` | Machine-readable config |
 | `docs/agents/review-topics.md` | Captured lessons for review |
 | `docs/plans/*.md` | Implementation plans |
+
+---
+
+## CI & Git Guardrails
+
+These practices apply across all steps:
+
+### Branch Discipline
+
+- **Short branches per feature/task** - One task = one branch
+- **Worktrees for parallel work** - Keep main clean while experimenting
+- **Clear commit messages** - Explain *why*, not just *what*
+
+```bash
+# Use git worktrees for isolation
+/majestic:build-task GH-42  # Auto-creates worktree if configured
+```
+
+### CI Feedback Loop
+
+1. **Wire CI to every branch/PR** - Tests and linters run automatically
+2. **Paste failures back to AI** - "Fix to green" with actual error output
+3. **Iterate until clean** - Don't merge red
+
+```bash
+# Resolve CI failures
+/majestic:pr-review  # Fetches CI logs, implements fixes
+```
+
+### The Cardinal Rule
+
+> **Never merge code you cannot explain.**
+
+If AI generates something unclear:
+1. Ask it to add comments explaining the logic
+2. Ask a different model to explain it
+3. Ask it to rewrite simpler
+
+If you still can't explain it → don't ship it.
+
+### Test-First Design
+
+- **Tests are part of the spec** - Every task should have associated tests
+- **Use AI to design tests** - Edge cases, failure modes, integration points
+- **Run tests after each chunk** - Not just at the end
+
+```bash
+# Create tests first
+agent majestic-engineer:qa:test-create "Test user authentication flow"
+```
+
+---
+
+## Context Management
+
+Make AI dramatically better by providing the right context:
+
+### Essential Context Files
+
+| File | What to Include |
+|------|-----------------|
+| `AGENTS.md` | Project conventions, architecture, banned patterns |
+| `.agents.yml` | Machine config: tech stack, workflows, review topics |
+| `~/.claude/CLAUDE.md` | Personal rules applied to ALL projects |
+| `docs/adr/*.md` | Architecture Decision Records |
+
+### Before Starting Work
+
+1. **Load relevant context**
+   - AI should read AGENTS.md (automatic with `/majestic:init`)
+   - Reference specific ADRs for relevant decisions
+   - Point to example code: "Follow the pattern in `app/services/payment_service.rb`"
+
+2. **State constraints explicitly**
+   - What's in scope / out of scope
+   - Performance requirements
+   - Security considerations
+
+3. **Provide examples**
+   - One or two canonical examples to mimic
+   - Anti-patterns to avoid
+
+### The Context Rule
+
+In every prompt, include:
+- **Goal** - What you're trying to achieve
+- **Constraints** - Limits and requirements
+- **Scope** - What's in, what's out
+- **Examples** - Patterns to follow
+
+See [[Global-CLAUDE-MD]] for personal rules and [[agents-yml-configuration]] for project config.
