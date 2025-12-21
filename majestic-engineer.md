@@ -13,7 +13,7 @@ claude /plugin install majestic-engineer
 After installing, initialize your project:
 
 ```bash
-/majestic:init-agents-md
+/majestic:init
 ```
 
 This creates:
@@ -149,7 +149,7 @@ Done    Fix Loop ←←←←←←←┘
 | `workflows:build-task` | Autonomous task implementation |
 | `workflows:code-review` | Auto-detect tech stack and run appropriate code review |
 | `workflows:debug` | Debug errors and failures |
-| `workflows:init-agents-md` | Initialize AGENTS.md and [[agents-yml-configuration|.agents.yml]] |
+| `workflows:init` | Initialize AGENTS.md and [[agents-yml-configuration|.agents.yml]] |
 | `workflows:plan` | Transform descriptions into plans |
 | `workflows:prd` | Create PRD. Use `--guided` for interactive discovery |
 | `workflows:quality-gate` | Run quality gate checks with tech stack-aware reviewers |

@@ -41,7 +41,7 @@ claude /plugin install majestic-tools       # Claude Code customization
 **This is the most important step.** Run this in your project directory:
 
 ```bash
-/majestic:init-agents-md
+/majestic:init
 ```
 
 This command:
