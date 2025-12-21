@@ -490,3 +490,11 @@ In every prompt, include:
 - **Examples** - Patterns to follow
 
 See [[Global-CLAUDE-MD]] for personal rules and [[agents-yml-configuration]] for project config.
+
+---
+
+## Related
+
+- [[Multi-Agent-Workflows]] - Orchestration patterns like Architecture Council, Red Team, and Draft-Critique-Refine
+- [[majestic-experts]] - Expert panel discussions with 22 thought leaders
+- [[majestic-llm]] - Multi-LLM coordination for second opinions
