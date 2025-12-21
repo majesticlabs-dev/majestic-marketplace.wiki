@@ -26,7 +26,8 @@
 | [[majestic-sales]] | Sales acceleration and revenue | - | 1 | 6 |
 | [[majestic-company]] | Business operations and strategy | 3 | - | 22 |
 | [[majestic-experts]] | Expert panel discussions | 2 | 1 | - |
-| [[majestic-tools]] | Claude Code customization | 6 | 14 | 5 |
+| [[majestic-llm]] | External LLM integration (Codex, Gemini) | 5 | 2 | - |
+| [[majestic-tools]] | Claude Code customization | 1 | 13 | 5 |
 
 ## Installation
 
@@ -61,6 +62,7 @@ claude /plugin install majestic-marketing
 
 ### Meta
 - **[[majestic-experts]]** - Expert panel discussions with 22 thought leaders
+- **[[majestic-llm]]** - Get second opinions from Codex and Gemini on architecture/code review
 - **[[majestic-tools]]** - Create custom agents, commands, hooks for Claude Code
 
 ## Recommended Workflow
