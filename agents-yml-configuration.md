@@ -49,6 +49,7 @@ Create `.agents.yml` in your project root:
 
 ```yaml
 # .agents.yml - Project configuration for Claude Code commands
+config_version: 1.0
 default_branch: main
 tech_stack: rails
 app_status: development
@@ -64,6 +65,7 @@ review_topics_path: docs/agents/review-topics.md
 
 | Field | Description | Values | Default |
 |-------|-------------|--------|---------|
+| `config_version` | Schema version for update detection | version number (e.g., 1.0) | (none) |
 | `default_branch` | Main branch for git operations | branch name | `main` |
 | `tech_stack` | Primary technology stack | `rails` \| `python` \| `node` \| `generic` | `generic` |
 | `app_status` | Application lifecycle stage | `development` \| `production` | `development` |
@@ -73,6 +75,8 @@ review_topics_path: docs/agents/review-topics.md
 | `review_topics_path` | Path to custom review topics | file path | (none) |
 | `session.ledger` | Enable session state checkpointing | `true` \| `false` | `false` |
 | `session.ledger_path` | Path to session ledger file | file path | `.session_ledger.md` |
+| `browser.type` | Browser for web-browser skill | `chrome` \| `brave` \| `edge` | `chrome` |
+| `browser.debug_port` | CDP port for browser control | port number | `9222` |
 
 #### Branch Naming Conventions
 
@@ -183,6 +187,7 @@ toolbox:
 
 ```yaml
 # .agents.yml
+config_version: 1.0
 default_branch: main
 app_status: development
 
@@ -207,6 +212,11 @@ workflow: worktrees
 branch_naming: type/issue-desc
 review_topics_path: docs/agents/review-topics.md
 
+# Browser (optional - for web-browser skill)
+# browser:
+#   type: brave
+#   debug_port: 9222
+
 # Toolbox (optional - uses plugin defaults if omitted)
 toolbox:
   build_task:
@@ -224,6 +234,7 @@ toolbox:
 
 ```yaml
 # .agents.yml
+config_version: 1.0
 default_branch: main
 app_status: development
 
@@ -253,6 +264,7 @@ toolbox:
 
 ```yaml
 # .agents.yml
+config_version: 1.0
 default_branch: main
 app_status: production
 
@@ -289,6 +301,10 @@ For personal preferences that shouldn't be tracked in git, create `.agents.local
 # .agents.local.yml - Personal overrides (not tracked in git)
 workflow: worktrees          # Override team's default branch workflow
 branch_naming: user/desc     # Personal branch naming preference
+
+# Browser preference (for web-browser skill)
+browser:
+  type: brave                # Your preferred browser
 
 # Override toolbox settings (replaces team list entirely):
 # toolbox:
@@ -333,6 +349,38 @@ EOF
 
 # Add to .gitignore
 echo ".agents.local.yml" >> .gitignore
+```
+
+## Config Versioning
+
+The `config_version` field tracks schema updates. When the marketplace adds new configuration options, the version is bumped.
+
+### How It Works
+
+1. **config-reader agent** checks your project's `config_version` against the marketplace's current version
+2. If outdated or missing, you'll see a warning:
+   ```
+   ⚠️ Config outdated. Run `/majestic:init` to update (existing values preserved).
+   ```
+3. Running `/majestic:init` updates your config with new fields while preserving existing values
+
+### Version Status
+
+| Status | Meaning |
+|--------|---------|
+| **up to date** | Your config matches the current schema |
+| **outdated** | Marketplace has newer fields available |
+| **missing** | No `config_version` field (created before versioning) |
+
+### Checking Your Version
+
+The `config-reader` agent reports version status when reading full config:
+
+```
+## Version Status
+- Config version: 1.0
+- Latest version: 1.0
+- Status: up to date
 ```
 
 ## Reading Config in Scripts
@@ -382,6 +430,7 @@ export AGENTS_CONFIG=".my-config.yml"
 
 | Agent | Config Fields Used |
 |-------|--------------------|
+| `config-reader` | `config_version` (version check), all fields (merge) |
 | `quality-gate` | `tech_stack`, `app_status`, `review_topics_path`, `toolbox.quality_gate.reviewers` |
 | `session-checkpoint` | `session.ledger`, `session.ledger_path` |
 | `toolbox-resolver` | `tech_stack`, `toolbox.build_task`, `toolbox.quality_gate` |
