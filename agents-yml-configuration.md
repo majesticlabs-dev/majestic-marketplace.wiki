@@ -49,11 +49,16 @@ Create `.agents.yml` in your project root:
 
 ```yaml
 # .agents.yml - Project configuration for Claude Code commands
-config_version: 1.0
+config_version: 1.1
 default_branch: main
 tech_stack: rails
 app_status: development
 task_management: github
+workflow_labels:
+  - backlog
+  - in-progress
+  - ready-for-review
+  - done
 workflow: worktrees
 branch_naming: type/issue-desc
 review_topics_path: docs/agents/review-topics.md
@@ -65,11 +70,12 @@ review_topics_path: docs/agents/review-topics.md
 
 | Field | Description | Values | Default |
 |-------|-------------|--------|---------|
-| `config_version` | Schema version for update detection | version number (e.g., 1.0) | (none) |
+| `config_version` | Schema version for update detection | version number (e.g., 1.1) | (none) |
 | `default_branch` | Main branch for git operations | branch name | `main` |
 | `tech_stack` | Primary technology stack | `rails` \| `python` \| `node` \| `generic` | `generic` |
 | `app_status` | Application lifecycle stage | `development` \| `production` | `development` |
 | `task_management` | Task tracking system | `github` \| `linear` \| `beads` \| `file` \| `none` | `none` |
+| `workflow_labels` | GitHub issue workflow states | list of labels | `[backlog, in-progress, ready-for-review, done]` |
 | `workflow` | Feature development workflow | `worktrees` \| `branches` | `branches` |
 | `branch_naming` | Branch naming convention | see below | `feature/desc` |
 | `review_topics_path` | Path to custom review topics | file path | (none) |
@@ -187,7 +193,7 @@ toolbox:
 
 ```yaml
 # .agents.yml
-config_version: 1.0
+config_version: 1.1
 default_branch: main
 app_status: development
 
@@ -208,6 +214,11 @@ extras:
 
 # Workflow
 task_management: github
+workflow_labels:
+  - backlog
+  - in-progress
+  - ready-for-review
+  - done
 workflow: worktrees
 branch_naming: type/issue-desc
 review_topics_path: docs/agents/review-topics.md
@@ -234,7 +245,7 @@ toolbox:
 
 ```yaml
 # .agents.yml
-config_version: 1.0
+config_version: 1.1
 default_branch: main
 app_status: development
 
@@ -247,6 +258,11 @@ database: postgres
 
 # Workflow
 task_management: linear
+workflow_labels:
+  - backlog
+  - in-progress
+  - ready-for-review
+  - done
 workflow: branches
 branch_naming: issue-desc
 
@@ -264,7 +280,7 @@ toolbox:
 
 ```yaml
 # .agents.yml
-config_version: 1.0
+config_version: 1.1
 default_branch: main
 app_status: production
 
@@ -280,6 +296,11 @@ deployment: vercel
 
 # Workflow
 task_management: github
+workflow_labels:
+  - backlog
+  - in-progress
+  - ready-for-review
+  - done
 workflow: worktrees
 branch_naming: type/issue-desc
 
@@ -355,22 +376,39 @@ echo ".agents.local.yml" >> .gitignore
 
 The `config_version` field tracks schema updates. When the marketplace adds new configuration options, the version is bumped.
 
-### How It Works
+### Auto-Migration
 
-1. **config-reader agent** checks your project's `config_version` against the marketplace's current version
-2. If outdated or missing, you'll see a warning:
-   ```
-   ⚠️ Config outdated. Run `/majestic:init` to update (existing values preserved).
-   ```
-3. Running `/majestic:init` updates your config with new fields while preserving existing values
+The `config-reader` agent **automatically migrates** outdated configs when invoked:
+
+1. Detects missing or outdated `config_version`
+2. Adds missing fields with sensible defaults
+3. Updates `config_version` to latest
+4. Reports what was changed
+
+**When migration happens:**
+- Any command using `config-reader` (most majestic-engineer workflows)
+- Examples: `/majestic:build-task`, `/majestic:quality-gate`, `/majestic:code-review`
+
+**Migration output:**
+```
+✅ Config migrated to version 1.1
+   - Added: config_version
+   - Added: workflow_labels
+```
+
+### Version Changelog
+
+| Version | New Fields | Notes |
+|---------|------------|-------|
+| 1.1 | `workflow_labels` | GitHub issue workflow states |
+| 1.0 | (initial) | Base schema |
 
 ### Version Status
 
 | Status | Meaning |
 |--------|---------|
 | **up to date** | Your config matches the current schema |
-| **outdated** | Marketplace has newer fields available |
-| **missing** | No `config_version` field (created before versioning) |
+| **migrated** | Config was auto-updated to latest version |
 
 ### Checking Your Version
 
@@ -378,8 +416,8 @@ The `config-reader` agent reports version status when reading full config:
 
 ```
 ## Version Status
-- Config version: 1.0
-- Latest version: 1.0
+- Config version: 1.1
+- Latest version: 1.1
 - Status: up to date
 ```
 
@@ -436,7 +474,7 @@ export AGENTS_CONFIG=".my-config.yml"
 | `toolbox-resolver` | `tech_stack`, `toolbox.build_task`, `toolbox.quality_gate` |
 | `workspace-setup` | `workflow`, `branch_naming` |
 | `task-fetcher` | `task_management` |
-| `task-status-updater` | `task_management` |
+| `task-status-updater` | `task_management`, `workflow_labels` |
 
 ---
 
