@@ -7,6 +7,7 @@
 - [[Getting Started]] - Installation and first steps
 - [[Workflow-Guide]] - **Plan → Work → Assess → Reflect** - the 4-step engineering loop
 - [[Multi-Agent-Workflows]] - Orchestrating multiple agents for complex problems
+- [[Persistent-Autonomous-Agents]] - Build agents that run continuously for hours/days
 - [[AI-Capabilities-and-Tools]] - Commands vs Agents vs Skills vs MCP - when to use what
 - [[Claude-Code-Tips]] - Session naming, resuming, and productivity tips
 - [[Writing-Effective-Skills]] - Best practices for creating skills and agents
