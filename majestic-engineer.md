@@ -127,7 +127,7 @@ Done    Fix Loop ←←←←←←←┘
 ### git
 | Command | Description |
 |---------|-------------|
-| `git:changelog` | Create changelogs from recent merges |
+| `git:changelog` | Create changelogs from recent merges. Use `weekly-summary` for business-friendly stakeholder updates |
 | `git:code-story` | Generate narrative of repo history |
 | `git:commit` | Create commit with proper formatting |
 | `git:create-pr` | Create a pull request |
