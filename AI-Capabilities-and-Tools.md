@@ -34,7 +34,7 @@ AI tooling options are exploding—but which one should you actually use? This g
 
 **Examples:**
 ```bash
-/majestic:plan          # Create implementation plans
+/majestic:blueprint     # Create implementation blueprints
 /majestic:code-review   # Run quality review
 /git:commit             # Create conventional commits
 ```

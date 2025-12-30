@@ -50,12 +50,12 @@ This command:
 - **Creates .agents.yml** - Configuration for all workflows
 - **Creates CLAUDE.md** - Symlink to AGENTS.md
 
-All workflows (`/majestic:plan`, `/majestic:build-task`, `/majestic:code-review`) read from this configuration.
+All workflows (`/majestic:blueprint`, `/majestic:build-task`, `/majestic:code-review`) read from this configuration.
 
 ## Step 4: Start Working
 
 ```bash
-/majestic:plan "Add user authentication"     # Plan a feature
+/majestic:blueprint "Add user authentication"  # Plan a feature
 /majestic:build-task docs/plans/feature.md   # Build autonomously
 /majestic:code-review                        # Review code
 ```

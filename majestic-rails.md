@@ -12,7 +12,7 @@ claude /plugin install majestic-rails
 
 | Step | Tool | Purpose |
 |------|------|---------|
-| 1 | `/majestic:plan` | Research and create plan (from majestic-engineer) |
+| 1 | `/majestic:blueprint` | Research and create blueprint (from majestic-engineer) |
 | 2 | `/rails:build` | Implement the plan |
 | 3 | `/majestic:code-review` | Smart multi-agent code review (auto-detects Rails) |
 
@@ -20,7 +20,7 @@ claude /plugin install majestic-rails
 
 | I want to... | Use this |
 |--------------|----------|
-| Plan a new feature | `/majestic:plan "feature"` |
+| Plan a new feature | `/majestic:blueprint "feature"` |
 | Build from a plan | `/rails:build docs/plans/feature.md` |
 | Review code changes | `/majestic:code-review` |
 | Debug Rails issues | `agent rails-debugger` |

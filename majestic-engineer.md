@@ -30,11 +30,11 @@ This creates:
 | **Clear idea** | `/majestic:prd` | Batch questions → generate PRD → architect designs |
 | **Fuzzy idea** | `/majestic:prd --guided` | Interactive one-at-a-time discovery → then generates PRD |
 
-### Plan-First (Features/Bugs/Improvements)
+### Blueprint-First (Features/Bugs/Improvements)
 
 | Command | Purpose |
 |---------|---------|
-| `/majestic:plan` | Create plan → plan-review validates |
+| `/majestic:blueprint` | Create blueprint → plan-review validates |
 | `/majestic:build-task` | Build → test → review → ship (autonomous) |
 
 ### Build Task Usage
@@ -69,7 +69,7 @@ Done    Fix Loop ←←←←←←←┘
 
 | I want to... | Use this |
 |--------------|----------|
-| Plan a feature or bug fix | `/majestic:plan` |
+| Plan a feature or bug fix | `/majestic:blueprint` |
 | Analyze a spec for gaps | `agent spec-reviewer` |
 | Define what to build (requirements) | `/majestic:prd` |
 | Design how to build it (architecture) | `agent architect` |
@@ -153,7 +153,7 @@ Done    Fix Loop ←←←←←←←┘
 | `workflows:code-review` | Auto-detect tech stack and run appropriate code review |
 | `workflows:debug` | Debug errors and failures |
 | `workflows:init` | Initialize AGENTS.md and [[agents-yml-configuration|.agents.yml]] |
-| `workflows:plan` | Transform descriptions into plans |
+| `workflows:blueprint` | Transform descriptions into blueprints |
 | `workflows:prd` | Create PRD. Use `--guided` for interactive discovery |
 | `workflows:quality-gate` | Run quality gate checks with tech stack-aware reviewers |
 | `workflows:question` | Answer questions without coding |

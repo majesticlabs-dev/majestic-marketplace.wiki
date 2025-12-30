@@ -62,7 +62,7 @@ Engineers don't type code anymore. They orchestrate agents.
 
 4. **Convert to milestones**
    - Ask AI to break spec into implementation steps
-   - Each step = one `/majestic:plan` task
+   - Each step = one `/majestic:blueprint` task
    - Iterate until coherent
 
 ### When to Skip
@@ -88,14 +88,14 @@ Engineers don't type code anymore. They orchestrate agents.
 
 | Tool | Purpose |
 |------|---------|
-| `/majestic:plan` | Transform feature descriptions into structured implementation plans |
+| `/majestic:blueprint` | Transform feature descriptions into structured implementation plans |
 | `architect` agent | Design implementation approaches with trade-off analysis |
 | `best-practices-researcher` agent | Research external documentation and patterns |
 | `docs-researcher` agent | Fetch up-to-date library documentation |
 
 ### Workflow
 
-1. **Start with `/majestic:plan [description]`**
+1. **Start with `/majestic:blueprint [description]`**
    - Agent explores codebase structure
    - Researches relevant patterns and libraries
    - Identifies files that need changes
@@ -113,7 +113,7 @@ Engineers don't type code anymore. They orchestrate agents.
 ### Example
 
 ```bash
-/majestic:plan Add user authentication with OAuth2 support
+/majestic:blueprint Add user authentication with OAuth2 support
 ```
 
 Output: A detailed plan covering database schema, OAuth provider setup, controller actions, and test strategy.
@@ -366,7 +366,7 @@ Each session:
 |---------|------|---------|
 | `/majestic:prd` | Spec | Generate PRD from requirements |
 | `/majestic:prd --guided` | Spec | Interactive discovery mode |
-| `/majestic:plan [desc]` | Plan | Create implementation plan |
+| `/majestic:blueprint [desc]` | Plan | Create implementation blueprint |
 | `/majestic:build-task [ref]` | Work | Implement from task |
 | `/majestic:code-review` | Assess | Multi-angle review (auto-detects tech stack) |
 | `/majestic:quality-gate` | Assess | Run parallel reviewers with tech-stack awareness |

@@ -76,7 +76,7 @@ claude /plugin install majestic-marketing
 | Step | Command | Purpose |
 |------|---------|---------|
 | Setup | `/majestic:init` | Initialize project configuration |
-| **Plan** | `/majestic:plan` | Research + create implementation plans |
+| **Plan** | `/majestic:blueprint` | Research + create implementation blueprints |
 | **Work** | `/majestic:build-task` | Autonomous implementation |
 | **Assess** | `/majestic:code-review` | Multi-angle quality review |
 | **Reflect** | `/majestic-tools:insight:reflect` | Capture lessons for future sessions |
