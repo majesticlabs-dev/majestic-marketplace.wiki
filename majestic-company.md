@@ -1,6 +1,6 @@
 # majestic-company
 
-Business operations tools. Includes 3 specialized agents and 22 skills.
+Business operations tools. Includes 4 specialized agents and 19 skills.
 
 ## Installation
 
@@ -31,6 +31,7 @@ claude /plugin install majestic-company
 |-------|-------------|
 | `blind-spot-analyzer` | Identify the most critical blind spot limiting growth |
 | `idea-validator` | Validate startup ideas with real market research |
+| `first-principles` | Strategic thinking using first-principles methodology |
 | `people-ops` | Hiring, onboarding, PTO, performance management |
 
 ## Skills
@@ -43,14 +44,12 @@ claude /plugin install majestic-company
 | `decision-framework` | First-principles and cost/benefit analysis |
 | `decisions` | Tree of Thoughts business decisions |
 | `financial-model` | Revenue projections, unit economics, P&L |
-| `first-principles` | 15 prompts for breakthrough thinking (Elon Musk methodology) |
-| `founder-mode` | Contrarian principles with real founder examples (Jobs, Collison, Chesky) |
 | `future-back` | Reverse-engineer from vision to reality |
 | `growth-audit` | 360-degree business audit |
 | `industry-pulse` | Real-time industry pulse check |
 | `industry-research` | Market research and venture design |
 | `market-expansion` | Strategic expansion analysis |
-| `pareto` | 80/20 analysis with real case studies and numbers |
+| `omtm-growth` | YC growth framework - One Metric That Matters |
 | `pricing-strategy` | Competitor pricing analysis |
 | `startup-blueprint` | Interactive 10-phase startup planning |
 | `strategic-planning` | One-page strategic briefs |
@@ -73,6 +72,12 @@ claude /plugin install majestic-company
 |-------|-------------|
 | `problem-research` | Competitor pain points from G2, Capterra, Reddit |
 
+## Skills Moved to majestic-founder
+
+The following skills have moved to [[majestic-founder]] (personal effectiveness):
+- `founder-mode` → `skill majestic-founder:founder-mode`
+- `pareto` → `skill majestic-founder:pareto`
+
 ## Choosing Between Startup Tools
 
 | Use startup-blueprint when... | Use 30-day-launch when... |
@@ -91,14 +96,8 @@ agent majestic-company:blind-spot-analyzer "Help me identify what I'm missing"
 # Idea validation
 agent majestic-company:idea-validator "AI tool that summarizes meeting notes"
 
-# First-principles thinking (now a skill)
-skill majestic-company:ceo:first-principles
-
-# Founder mode with real examples
-skill majestic-company:ceo:founder-mode
-
-# Pareto analysis with case studies
-skill majestic-company:ceo:pareto
+# First-principles thinking
+agent majestic-company:first-principles "My business is plateauing at $1M ARR"
 
 # People operations
 agent majestic-company:people-ops "Create interview kit for Senior Engineer"

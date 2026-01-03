@@ -1,6 +1,8 @@
 # majestic-rails
 
-Ruby on Rails development tools. Includes 23 specialized agents, 3 commands, and 12 skills.
+Ruby on Rails development tools. Includes 11 specialized agents, 3 commands, and 26 skills.
+
+> **v3.12.1** (2026-01-02): Removed project attributions from `dhh-coder` skill for LLM content rule compliance.
 
 ## Installation
 

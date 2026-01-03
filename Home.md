@@ -27,7 +27,8 @@
 | [[majestic-devops]] | Infrastructure-as-Code and DevOps | 1 | - | 8 |
 | [[majestic-marketing]] | SEO, content, and AI visibility | 14 | 3 | 26 |
 | [[majestic-sales]] | Sales acceleration and revenue | - | 1 | 6 |
-| [[majestic-company]] | Business operations and strategy | 3 | - | 22 |
+| [[majestic-company]] | Business operations and strategy | 4 | - | 19 |
+| [[majestic-founder]] | Personal effectiveness for founders | - | - | 3 |
 | [[majestic-experts]] | Expert panel discussions | 2 | 1 | - |
 | [[majestic-llm]] | External LLM integration (Codex, Gemini) | 5 | 2 | - |
 | [[majestic-tools]] | Claude Code customization | 1 | 13 | 5 |
@@ -63,6 +64,7 @@ claude /plugin install majestic-marketing
 
 ### Operations
 - **[[majestic-company]]** - Strategy, hiring, legal, fundraising, startup planning
+- **[[majestic-founder]]** - Personal effectiveness: calendar, focus, energy, founder mindset
 
 ### Meta
 - **[[majestic-experts]]** - Expert panel discussions with 22 thought leaders

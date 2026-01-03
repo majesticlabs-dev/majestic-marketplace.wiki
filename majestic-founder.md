@@ -1,0 +1,95 @@
+# majestic-founder
+
+Personal effectiveness tools for founders, solopreneurs, and business builders. Includes 3 skills.
+
+## Installation
+
+```bash
+claude /plugin install majestic-founder
+```
+
+## Quick Reference
+
+| I want to... | Use this |
+|--------------|----------|
+| Optimize my calendar balance | `skill calendar-optimization` |
+| Apply founder mindset | `skill founder-mode` |
+| Find my vital 20% | `skill pareto` |
+
+## Skills
+
+| Skill | Description |
+|-------|-------------|
+| `calendar-optimization` | Balance 4 types of professional time (Management, Creation, Consumption, Ideation) |
+| `founder-mode` | Contrarian principles that break conventional management wisdom |
+| `pareto` | Identify the vital 20% of activities that produce 80% of results |
+
+## Philosophy
+
+This plugin focuses on **personal operating systems** for business builders:
+- Time and calendar management
+- Energy and focus optimization
+- Decision-making efficiency
+- Sustainable high performance
+
+Unlike `majestic-company` (business operations) or `majestic-sales` (revenue tools), this plugin is about **you** as the operator.
+
+## Usage Examples
+
+### Calendar Optimization
+
+The 4 types of professional time:
+- **Management (Red)** - Meetings, emails, calls, admin
+- **Creation (Green)** - Building, writing, coding, designing
+- **Consumption (Blue)** - Reading, learning, researching
+- **Ideation (Yellow)** - Thinking, brainstorming, journaling
+
+```bash
+# Audit your current time allocation
+skill majestic-founder:calendar-optimization
+
+# Get tips for rebalancing
+skill majestic-founder:calendar-optimization "I spend 80% of my time in meetings"
+```
+
+### Founder Mode
+
+Contrarian principles with real examples from successful founders (Steve Jobs, Patrick Collison, Brian Chesky, Tobi Lütke).
+
+```bash
+# Challenge conventional management advice
+skill majestic-founder:founder-mode
+
+# Get founder perspective on a decision
+skill majestic-founder:founder-mode "Should I hire a professional CEO?"
+```
+
+### Pareto Analysis
+
+80/20 analysis with real case studies and concrete numbers.
+
+```bash
+# Find your vital 20%
+skill majestic-founder:pareto
+
+# Analyze specific area
+skill majestic-founder:pareto "My marketing channels"
+```
+
+## Comparison with majestic-company
+
+| majestic-founder | majestic-company |
+|------------------|------------------|
+| Personal effectiveness | Business operations |
+| Calendar, energy, focus | Strategy, hiring, legal |
+| You as the operator | The company as a system |
+
+## Future Roadmap
+
+Planned additions:
+- `energy-management` - Peak performance timing and recovery
+- `decision-fatigue` - Reduce cognitive load on recurring decisions
+- `focus-blocks` - Deep work session design
+- `founder-rituals` - Morning/evening routines that compound
+
+[[Home]] | [[Getting-Started]]
