@@ -42,14 +42,15 @@ The prompt stays the same each iteration, but **files and git history change**â€
 
 | Command | Description |
 |---------|-------------|
-| `/ralph-loop` | Start autonomous iteration loop |
+| `/ralph-wiggum:ralph-loop` | Start autonomous iteration loop |
 | `/ralph-wiggum:cancel-ralph` | Cancel active loop |
-| `/ralph-wiggum:help` | Show ralph-wiggum documentation |
+| `/ralph-wiggum:help` | Explain technique and available commands |
+| `/majestic:run-blueprint` | Execute blueprint with ralph-wiggum iteration (majestic-engineer) |
 
 ## Basic Usage
 
 ```bash
-/ralph-loop "<command>" --max-iterations <N> --completion-promise "<TOKEN>"
+/ralph-wiggum:ralph-loop "<command>" --max-iterations <N> --completion-promise "<TOKEN>"
 ```
 
 | Parameter | Required | Description |
@@ -65,13 +66,13 @@ Ralph-wiggum integrates seamlessly with [[majestic-engineer]] workflows:
 ### Execute a Blueprint Overnight
 
 ```bash
-/ralph-loop "/majestic:run-blueprint docs/plans/20250104_add-auth.md" --max-iterations 50 --completion-promise "RUN_BLUEPRINT_COMPLETE"
+/ralph-wiggum:ralph-loop "/majestic:run-blueprint docs/plans/20250104_add-auth.md" --max-iterations 50 --completion-promise "RUN_BLUEPRINT_COMPLETE"
 ```
 
 ### Build a Single Task Autonomously
 
 ```bash
-/ralph-loop "/majestic:build-task #42" --max-iterations 20 --completion-promise "TASK_COMPLETE"
+/ralph-wiggum:ralph-loop "/majestic:build-task #42" --max-iterations 20 --completion-promise "TASK_COMPLETE"
 ```
 
 ### From Blueprint Creation
@@ -80,7 +81,7 @@ After `/majestic:blueprint` creates a plan, you'll see:
 
 ```
 Ready to build autonomously?
-/ralph-loop "/majestic:run-blueprint docs/plans/<filename>.md" --max-iterations 50 --completion-promise "RUN_BLUEPRINT_COMPLETE"
+/ralph-wiggum:ralph-loop "/majestic:run-blueprint docs/plans/<filename>.md" --max-iterations 50 --completion-promise "RUN_BLUEPRINT_COMPLETE"
 ```
 
 ## Best Use Cases
@@ -149,10 +150,10 @@ Commands detect if they're inside ralph-loop:
 
 ```bash
 # Good - has safety limit
-/ralph-loop "task" --max-iterations 30 --completion-promise "DONE"
+/ralph-wiggum:ralph-loop "task" --max-iterations 30 --completion-promise "DONE"
 
 # Dangerous - could loop forever
-/ralph-loop "task" --completion-promise "DONE"
+/ralph-wiggum:ralph-loop "task" --completion-promise "DONE"
 ```
 
 ### Cancel a Running Loop
@@ -212,8 +213,8 @@ Ralph-wiggum loops work with these [[majestic-engineer]] agents:
 
 | I want to... | Command |
 |--------------|---------|
-| Run a blueprint overnight | `/ralph-loop "/majestic:run-blueprint <plan.md>" --max-iterations 50 --completion-promise "RUN_BLUEPRINT_COMPLETE"` |
-| Build a task autonomously | `/ralph-loop "/majestic:build-task #<id>" --max-iterations 20 --completion-promise "TASK_COMPLETE"` |
+| Run a blueprint overnight | `/ralph-wiggum:ralph-loop "/majestic:run-blueprint <plan.md>" --max-iterations 50 --completion-promise "RUN_BLUEPRINT_COMPLETE"` |
+| Build a task autonomously | `/ralph-wiggum:ralph-loop "/majestic:build-task #<id>" --max-iterations 20 --completion-promise "TASK_COMPLETE"` |
 | Stop an active loop | `/ralph-wiggum:cancel-ralph` |
 | Get help | `/ralph-wiggum:help` |
 

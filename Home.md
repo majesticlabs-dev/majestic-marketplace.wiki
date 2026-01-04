@@ -81,7 +81,7 @@ claude /plugin install majestic-marketing
 | Setup | `/majestic:init` | Initialize project configuration |
 | **Plan** | `/majestic:blueprint` | Research + create implementation blueprints |
 | **Work** | `/majestic:build-task` | Autonomous implementation |
-| **Overnight** | `/ralph-loop` | Execute entire blueprints while you sleep ([[ralph-wiggum]]) |
+| **Overnight** | `/ralph-wiggum:ralph-loop` | Execute entire blueprints while you sleep ([[ralph-wiggum]]) |
 | **Assess** | `/majestic:code-review` | Multi-angle quality review |
 | **Reflect** | `/majestic-tools:insight:reflect` | Capture lessons for future sessions |
 
