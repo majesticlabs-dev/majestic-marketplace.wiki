@@ -17,7 +17,7 @@ claude /plugin install ralph-wiggum
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  User runs: /ralph-loop "task" --max-iterations 50          │
+│  User runs: /ralph-wiggum:ralph-loop "task" --max-iterations 50  │
 │                                                             │
 │  Iteration 1:                                               │
 │    → Execute task                                           │
