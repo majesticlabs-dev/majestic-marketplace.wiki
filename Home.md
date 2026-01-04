@@ -6,6 +6,7 @@
 
 - [[Getting Started]] - Installation and first steps
 - [[Workflow-Guide]] - **Plan → Work → Assess → Reflect** - the 4-step engineering loop
+- [[ralph-wiggum]] - **Autonomous overnight loops** - let Claude iterate while you sleep
 - [[Multi-Agent-Workflows]] - Orchestrating multiple agents for complex problems
 - [[Persistent-Autonomous-Agents]] - Build agents that run continuously for hours/days
 - [[AI-Capabilities-and-Tools]] - Commands vs Agents vs Skills vs MCP - when to use what
@@ -80,6 +81,7 @@ claude /plugin install majestic-marketing
 | Setup | `/majestic:init` | Initialize project configuration |
 | **Plan** | `/majestic:blueprint` | Research + create implementation blueprints |
 | **Work** | `/majestic:build-task` | Autonomous implementation |
+| **Overnight** | `/ralph-loop` | Execute entire blueprints while you sleep ([[ralph-wiggum]]) |
 | **Assess** | `/majestic:code-review` | Multi-angle quality review |
 | **Reflect** | `/majestic-tools:insight:reflect` | Capture lessons for future sessions |
 
