@@ -16,24 +16,24 @@ claude /plugin install ralph-wiggum
 **Ralph Usage:** Task → Claude iterates → Auto-retries until done → You wake up to finished code
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│  User runs: /ralph-wiggum:ralph-loop "task" --max-iterations 50  │
-│                                                             │
-│  Iteration 1:                                               │
-│    → Execute task                                           │
-│    → Task fails (tests, lint, review)                       │
-│    → No completion promise → ralph retries                  │
-│                                                             │
-│  Iteration 2...N:                                           │
-│    → Fix issues                                             │
-│    → Re-verify                                              │
-│    → Repeat until success                                   │
-│                                                             │
-│  Final Iteration:                                           │
-│    → Task passes                                            │
-│    → Output: <promise>COMPLETION_TOKEN</promise>            │
-│    → Ralph stops loop                                       │
-└─────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────┐
+│  User runs: /ralph-wiggum:ralph-loop "task" --max-iterations 50    │
+│                                                                    │
+│  Iteration 1:                                                      │
+│    → Execute task                                                  │
+│    → Task fails (tests, lint, review)                              │
+│    → No completion promise → ralph retries                         │
+│                                                                    │
+│  Iteration 2...N:                                                  │
+│    → Fix issues                                                    │
+│    → Re-verify                                                     │
+│    → Repeat until success                                          │
+│                                                                    │
+│  Final Iteration:                                                  │
+│    → Task passes                                                   │
+│    → Output: <promise>COMPLETION_TOKEN</promise>                   │
+│    → Ralph stops loop                                              │
+└────────────────────────────────────────────────────────────────────┘
 ```
 
 The prompt stays the same each iteration, but **files and git history change**—Claude achieves self-improvement by reading its own work.
