@@ -12,6 +12,7 @@
 - [[AI-Capabilities-and-Tools]] - Commands vs Agents vs Skills vs MCP - when to use what
 - [[Claude-Code-Tips]] - Session naming, resuming, and productivity tips
 - [[Writing-Effective-Skills]] - Best practices for creating skills and agents
+- [[Browser-Automation]] - Browser control: majestic-browser vs dev-browser
 - [[Output-Styles]] - Configure response formatting
 - [[MCP-Servers]] - Optional MCP server integrations
 - [[Global-CLAUDE-MD]] - ~/.claude/CLAUDE.md recommendations
@@ -26,6 +27,7 @@
 | [[majestic-python]] | Python development | 3 | - | - |
 | [[majestic-react]] | React/TypeScript development | 3 | - | 3 |
 | [[majestic-devops]] | Infrastructure-as-Code and DevOps | 1 | - | 8 |
+| [[majestic-browser]] | Real browser automation via CDP | - | - | 1 |
 | [[majestic-marketing]] | SEO, content, and AI visibility | 14 | 3 | 26 |
 | [[majestic-sales]] | Sales acceleration and revenue | - | 1 | 6 |
 | [[majestic-company]] | Business operations and strategy | 4 | - | 19 |
@@ -55,6 +57,7 @@ claude /plugin install majestic-marketing
 - **[[majestic-python]]** - Python 3.12+ with uv, ruff, FastAPI
 - **[[majestic-react]]** - Modern React with TypeScript, hooks, testing
 - **[[majestic-devops]]** - Infrastructure-as-Code with OpenTofu, cloud providers, Cloudflare Workers
+- **[[majestic-browser]]** - Real browser automation via CDP (see [[Browser-Automation]])
 
 ### Marketing
 - **[[majestic-marketing]]** - SEO optimization, content creation, GEO (AI visibility), branding
