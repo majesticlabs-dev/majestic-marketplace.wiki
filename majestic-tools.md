@@ -1,6 +1,6 @@
 # majestic-tools
 
-Claude Code customization tools. Includes 1 agent, 13 commands, and 5 skills.
+Claude Code customization tools. Includes 1 agent, 11 commands, and 5 skills.
 
 ## Installation
 
@@ -17,7 +17,6 @@ claude /plugin install majestic-tools
 | Create a new agent | `/majestic-tools:meta:new-agent` |
 | Create a new command | `/majestic-tools:meta:new-command` |
 | Create a new hook | `/majestic-tools:meta:new-hook` |
-| Track token usage | `/majestic-tools:insight:ccusage` |
 | Brainstorm ideas | `skill brainstorming` |
 | Deep multi-option analysis | `/majestic-tools:workflows:ultra-options` |
 
@@ -40,7 +39,6 @@ claude /plugin install majestic-tools
 ### insight
 | Command | Description |
 |---------|-------------|
-| `insight:ccusage` | Analyze Claude Code token usage and costs |
 | `insight:reflect` | Suggest improvements to AGENTS.md |
 | `insight:spotlight` | Activate aggressive intellectual challenge mode |
 
@@ -117,9 +115,6 @@ Add to `~/.claude/settings.json`:
 
 # Create custom hooks
 /majestic-tools:meta:new-hook "Add a hook that notifies Slack on PR creation"
-
-# Track token usage
-/majestic-tools:insight:ccusage
 
 # Deep analysis with multiple options
 /majestic-tools:workflows:ultra-options "How should we implement caching?"

@@ -206,6 +206,33 @@ Customize your status line with any information you want. Try prompting Claude t
 
 Your status line becomes a real-time dashboard for your Claude Code session.
 
+### Claude HUD (Recommended)
+
+For a complete status line solution, install [**claude-hud**](https://github.com/jarrodwatts/claude-hud) by Jarrod Watts:
+
+```bash
+/plugin marketplace add jarrodwatts/claude-hud
+/plugin install claude-hud
+/claude-hud:setup
+```
+
+**What it shows:**
+- Context health - Visual meter with color coding (green → yellow → red)
+- Project info - Directory path and git branch
+- Tool activity - Real-time file reads, edits, and searches
+- Agent tracking - Running subagents and their duration
+- Todo progress - Task completion status
+- Usage limits - 5-hour and 7-day rate limit consumption (Pro/Max/Team)
+- Session duration - Elapsed time
+
+**Key features:**
+- Native token data (not estimates)
+- Updates every ~300ms
+- Three presets: Full, Essential, Minimal
+- Fully configurable via `~/.claude/plugins/claude-hud/config.json`
+
+Requires Claude Code v1.0.80+ and Node.js 18+ or Bun.
+
 ## Headless Mode
 
 Use Claude Code in scripts, CI/CD, or automation with `-p`:
