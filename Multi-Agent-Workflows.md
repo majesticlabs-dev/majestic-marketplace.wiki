@@ -351,8 +351,26 @@ Red Team (security/risk)
 
 ---
 
+---
+
+## Agent Teams (Experimental)
+
+All patterns above use **subagents** — workers that report results back to the caller but can't talk to each other. For workflows where agents need direct inter-agent communication, use **Agent Teams** instead.
+
+Agent Teams provide:
+- **Shared task lists** with self-claiming and dependency auto-unblock
+- **Direct messaging** between teammates (not just back to orchestrator)
+- **Independent context windows** per teammate
+
+Best for: parallel review with debate, competing hypotheses, multi-module features with cross-layer coordination.
+
+> See [[Agent-Teams]] for full setup guide, orchestration patterns, and configuration reference.
+
+---
+
 ## See Also
 
+- [[Agent-Teams]] - Agent Teams setup and orchestration guide
 - [[majestic-experts]] - Expert panel discussion details
 - [[majestic-llm]] - Multi-LLM coordination
 - [[Workflow-Guide]] - Overall engineering workflow

@@ -62,6 +62,7 @@ claude /plugin install majestic-tools
 
 | Skill | Description |
 |-------|-------------|
+| `agent-teams` | Guide for coordinating multiple Claude Code instances as a team — [[Agent-Teams]] |
 | `brainstorming` | Refine rough ideas through collaborative questioning |
 | `new-skill` | Create Claude Code skills with guidance on what makes skills valuable |
 | `set-title` | Set terminal window title |
