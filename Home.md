@@ -89,6 +89,14 @@ claude /plugin install majestic-marketing
 | **Assess** | `/majestic:code-review` | Multi-angle quality review |
 | **Reflect** | `/majestic-tools:insight:reflect` | Capture lessons for future sessions |
 
+## Third-Party Plugins
+
+Community-built Claude Code plugins that complement the Majestic ecosystem. Independently maintained, installed separately.
+
+| Plugin | Author | Focus | Install |
+|--------|--------|-------|---------|
+| [minimalist-entrepreneur](https://github.com/slavingia/skills) | Sahil Lavingia | Business frameworks from *The Minimalist Entrepreneur* — community discovery, idea validation, MVP, pricing, sustainable growth | `git clone https://github.com/slavingia/skills.git ~/.claude/plugins/skills` |
+
 ## Support
 
 - [GitHub Issues](https://github.com/majesticlabs-dev/majestic-marketplace/issues)
